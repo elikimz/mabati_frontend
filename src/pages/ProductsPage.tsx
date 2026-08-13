@@ -132,7 +132,7 @@ export default function ProductsPage() {
     <>
     <SEOHead
       title="Roofing Materials Catalog — Box Profile, Corrugated, Tile & Stone Coated"
-      description="Browse our full catalog of premium roofing materials. Box profile, corrugated, tile profile, and stone-coated mabati sheets in all gauges and colors. Get a free quote from MRM Mabati Rolling Mills."
+      description="Browse our full catalog of premium roofing materials. Box profile, corrugated, tile profile, and stone-coated mabati sheets in all gauges and colors. Get a free quote from Roof Solutions."
       canonicalUrl="/products"
     />
     <div className={cn(theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
@@ -700,7 +700,7 @@ export default function ProductsPage() {
             Contact our experts for custom solutions and bulk orders
           </p>
           <a
-            href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about custom roofing solutions.`}
+            href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about custom roofing solutions.`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold rounded-2xl hover:bg-[#1ebe5d] transition-colors shadow-xl shadow-[#25D366]/30 text-lg"

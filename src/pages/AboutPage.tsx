@@ -63,17 +63,17 @@ const AboutPage: React.FC = () => {
   ];
 
   const stats = [
-    { value: "15+", label: "Years in Business" },
-    { value: "10,000+", label: "Happy Customers" },
-    { value: "500+", label: "Products Available" },
-    { value: "47", label: "Counties Served" },
+    { value: "Local", label: "Independent Business" },
+    { value: "Multiple", label: "Product Categories" },
+    { value: "Quote", label: "Before Ordering" },
+    { value: "Kenya", label: "Delivery Areas Confirmed" },
   ];
 
   return (
     <>
     <SEOHead
-      title="About MRM Mabati Rolling Mills — Kenya's Leading Roofing Supplier"
-      description="Learn about MRM Mabati Rolling Mills — Kenya's leading supplier of premium roofing materials with over 20 years of experience. ISO certified, nationwide delivery across Kenya."
+      title="About Roof Solutions — Independent Roofing Materials Supplier"
+      description="Learn about Roof Solutions, an independent Kenyan supplier of roofing materials and accessories for residential and commercial projects."
       canonicalUrl="/about"
     />
     <div className="min-h-screen bg-white">
@@ -93,10 +93,10 @@ const AboutPage: React.FC = () => {
               About Us
             </div>
             <h1 className="text-5xl md:text-6xl font-black text-white leading-tight mb-6">
-              MRM Mabati Rolling Mills
+              Roof Solutions
             </h1>
             <p className="text-xl text-[#b8c1d9] leading-relaxed">
-              Kenya's premier supplier of high-quality roofing solutions. We provide box profile sheets, corrugated mabati, tile profiles, gutters, ridge caps, flashings and roofing accessories to homeowners, contractors and developers across Kenya.
+              Roof Solutions is an independent supplier of roofing materials and accessories for homeowners, contractors and developers across Kenya. Product availability and delivery are confirmed for each order.
             </p>
           </div>
         </div>
@@ -124,15 +124,15 @@ const AboutPage: React.FC = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2952a3]/10 text-[#2952a3] text-xs font-bold uppercase tracking-widest mb-6">
                 Our Story
               </div>
-              <h2 className="text-4xl md:text-5xl font-black text-[#0a1628] leading-tight mb-6">
-                Building Kenya's Roofing Industry for Over 15 Years
+                <h2 className="text-4xl md:text-5xl font-black text-[#0a1628] leading-tight mb-6">
+                Practical Roofing Support for Your Next Project
               </h2>
               <div className="space-y-4 text-[#3d4663] leading-relaxed">
                 <p>
-                  MRM Mabati Rolling Mills was founded with a single mission: to provide Kenyan homeowners, contractors and developers with access to the highest quality roofing materials at competitive prices.
+                  Roof Solutions was founded with a single mission: to provide Kenyan homeowners, contractors and developers with access to the highest quality roofing materials at competitive prices.
                 </p>
                 <p>
-                  Over the years, we have grown from a small roofing materials supplier to one of Kenya's most trusted names in the construction industry. Our commitment to quality, reliability and customer service has earned us the trust of thousands of customers across all 47 counties.
+                  We focus on clear product information, responsive customer service, and practical delivery coordination. Customers receive availability, specifications, pricing, and delivery details before an order is accepted.
                 </p>
                 <p>
                   Today, we offer a comprehensive range of roofing products including box profile sheets, corrugated mabati, tile profiles, stone-coated sheets, gutters, ridge caps, flashings and all roofing accessories — everything you need to complete your roofing project under one roof.
@@ -144,14 +144,14 @@ const AboutPage: React.FC = () => {
               <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
                 <img
                   src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
-                  alt="MRM Mabati Rolling Mills"
+                  alt="Roof Solutions"
                   className="w-full h-full object-cover"
                 />
               </div>
               {/* Floating badge */}
               <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl p-5 shadow-xl border border-[#dde3f0]">
-                <div className="text-3xl font-black text-[#2952a3]">15+</div>
-                <div className="text-sm text-[#6b7a9e] font-medium">Years of Excellence</div>
+                <div className="text-3xl font-black text-[#2952a3]">Roof</div>
+                <div className="text-sm text-[#6b7a9e] font-medium">Solutions that fit your project</div>
               </div>
             </div>
           </div>
@@ -252,15 +252,15 @@ const AboutPage: React.FC = () => {
             Why Choose Us
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-6 max-w-3xl mx-auto">
-            The MRM Difference
+            The Roof Solutions Difference
           </h2>
           <p className="text-[#8e9bbf] text-lg leading-relaxed mb-16 max-w-2xl mx-auto">
-            When you choose MRM Mabati Rolling Mills, you're not just buying roofing materials — you're partnering with a company that genuinely cares about the success of your project.
+            When you choose Roof Solutions, you're not just buying roofing materials — you're partnering with a company that genuinely cares about the success of your project.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <Shield size={28} />, title: "Certified Quality", desc: "All products meet international quality standards and are sourced from certified steel mills." },
+              { icon: <Shield size={28} />, title: "Clear Specifications", desc: "We confirm product specifications, availability, and pricing before accepting an order." },
               { icon: <Clock size={28} />, title: "Fast Delivery", desc: "We deliver to your site quickly. Same-day delivery available in Nairobi and surrounding areas." },
               { icon: <MessageCircle size={28} />, title: "WhatsApp Support", desc: "Get instant quotes, product photos and order updates directly on WhatsApp 24/7." },
               { icon: <Award size={28} />, title: "Best Prices", desc: "Competitive pricing on all products with special bulk discounts for contractors and developers." },
@@ -287,7 +287,7 @@ const AboutPage: React.FC = () => {
             </div>
             <div className="flex flex-col sm:flex-row gap-4 shrink-0">
               <a
-                href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to get a quote for my roofing project.`}
+                href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to get a quote for my roofing project.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-colors whitespace-nowrap"

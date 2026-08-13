@@ -93,14 +93,14 @@ export default function HomePage() {
 
   const stats: Stat[] = getSiteContentValue("homepage_stats", [
     { icon: Hammer, value: "1000+", label: "Projects Completed" },
-    { icon: Users, value: "500+", label: "Satisfied Clients" },
+    { icon: Users, value: "Multiple", label: "Satisfied Clients" },
     { icon: MapPin, value: "Nairobi & Mombasa", label: "Our Locations" },
     { icon: Award, value: "20+", label: "Years Experience" },
   ]);
 
   const testimonials: Testimonial[] = getSiteContentValue("homepage_testimonials", [
     {
-      quote: "MRM Mabati provided excellent quality roofing for our new home. The service was professional and the delivery was prompt.",
+      quote: "Roof Solutions provided excellent quality roofing for our new home. The service was professional and the delivery was prompt.",
       author: "Jane Doe",
       title: "Homeowner, Nairobi",
       image: "https://randomuser.me/api/portraits/women/68.jpg",
@@ -199,8 +199,8 @@ export default function HomePage() {
   return (
     <>
     <SEOHead
-      title="MRM Mabati Rolling Mills — Premium Roofing Materials in Kenya"
-      description="Kenya's leading supplier of premium roofing materials. Box profile, corrugated, tile profile, and stone-coated mabati sheets. Quality roofing solutions for residential and commercial projects. Get a free quote today."
+      title="Roof Solutions — Premium Roofing Materials in Kenya"
+      description="Independent supplier of roofing materials in Kenya. Browse available sheets and accessories, confirm pricing, and request a quote for your project."
       canonicalUrl="/"
     />
     <div className={cn(theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
@@ -231,7 +231,7 @@ export default function HomePage() {
                   <div className="max-w-3xl">
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#d4a017]/20 border border-[#d4a017]/40 text-[#f0c94a] text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm animate-fade-in">
                       <Sparkles size={14} />
-                      Kenya's Premier Roofing Partner
+                      Independent Roofing Materials Supplier
                     </div>
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-[0.9] animate-slide-up">
                       {slide.title}
@@ -248,7 +248,7 @@ export default function HomePage() {
                         <ShoppingBag size={20} className="group-hover:rotate-12 transition-transform" />
                       </Link>
                       <a
-                        href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your roofing products.`}
+                        href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your roofing products.`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-white/10 backdrop-blur-md border border-white/20 text-white font-black rounded-full hover:bg-white hover:text-[#0a1628] transition-all duration-300 text-lg"
@@ -391,7 +391,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
-          WHY CHOOSE MRM - VISUAL FOCUS
+          WHY CHOOSE Roof Solutions - VISUAL FOCUS
           ═══════════════════════════════════════════════════════════════════ */}
       <section className={cn("py-24", theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -419,12 +419,12 @@ export default function HomePage() {
                 Setting the Standard in Roofing Technology
               </h2>
               <p className={cn("text-lg mb-10 leading-relaxed", theme === "dark" ? "text-gray-400" : "text-gray-600")}>
-                MRM Mabati Rolling Mills is Kenya's leading supplier of premium roofing materials. We combine decades of experience with cutting-edge manufacturing to deliver roofs that last a lifetime.
+                Roof Solutions is an independent supplier of roofing materials in Kenya. We provide product information, availability checks, and delivery coordination for each project.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
                 {[
-                  "ISO Certified Process",
+                  "Quality-focused Process",
                   "Premium Raw Materials",
                   "Advanced Coating Tech",
                   "Nationwide Logistics",
@@ -466,7 +466,7 @@ export default function HomePage() {
               Roofing Inspiration
             </h2>
             <p className={cn("text-lg max-w-2xl mx-auto", theme === "dark" ? "text-gray-400" : "text-gray-600")}>
-              Explore our recent projects and see how MRM transforms homes across Kenya.
+              Explore our recent projects and see how Roof Solutions transforms homes across Kenya.
             </p>
           </div>
 

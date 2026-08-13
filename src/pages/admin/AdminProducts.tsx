@@ -322,7 +322,7 @@ const ProductForm: React.FC<{
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2"><label className={labelClass}>Product Name *</label><input required value={form.name} onChange={(event) => set("name", event.target.value)} className={fieldClass} placeholder="e.g. Roman Tile Profile" /></div>
-        <div><label className={labelClass}>Brand</label><input value={form.brand || ""} onChange={(event) => set("brand", event.target.value)} className={fieldClass} placeholder="e.g. Mabati Rolling Mills" /></div>
+        <div><label className={labelClass}>Brand</label><input value={form.brand || ""} onChange={(event) => set("brand", event.target.value)} className={fieldClass} placeholder="e.g. Roof Solutions" /></div>
         <div><label className={labelClass}>Category *</label><select required value={form.category_id} onChange={(event) => set("category_id", Number(event.target.value))} className={fieldClass}>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div>
         <div><label className={labelClass}>Product Type</label><input value={form.product_type || ""} onChange={(event) => set("product_type", event.target.value)} className={fieldClass} placeholder="e.g. Roofing sheet" /></div>
         <div><label className={labelClass}>Profile</label><input value={form.profile || ""} onChange={(event) => set("profile", event.target.value)} className={fieldClass} placeholder="e.g. Roman Tile" /></div>

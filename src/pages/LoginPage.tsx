@@ -69,18 +69,18 @@ const LoginPage: React.FC = () => {
             <h2 className="text-4xl font-black text-white mb-4">
               Welcome back to
               <br />
-              <span className="text-gradient-gold">Mabati Roofing</span>
+              <span className="text-gradient-gold">Roof Solutions</span>
             </h2>
             <p className="text-[#6b7a9e] text-lg leading-relaxed">
-              Kenya's premier roofing materials supplier. Sign in to manage your
+              Independent independent roofing materials supplier in Kenya. Sign in to manage your
               orders and access our full catalogue.
             </p>
           </div>
 
           <div className="flex gap-6">
             {[
-              { value: "500+", label: "Products" },
-              { value: "10K+", label: "Customers" },
+              { value: "Multiple", label: "Products" },
+              { value: "Local", label: "Customers" },
               { value: "47", label: "Counties" },
             ].map((stat) => (
               <div key={stat.label}>
@@ -101,7 +101,7 @@ const LoginPage: React.FC = () => {
               <span className="text-white font-black">M</span>
             </div>
             <span className="font-bold text-[#0a1628] text-lg">
-              Mabati Roofing
+              Roof Solutions
             </span>
           </Link>
 

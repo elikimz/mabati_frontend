@@ -52,7 +52,7 @@ const RegisterPage: React.FC = () => {
           <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2952a3] to-[#152b55] flex items-center justify-center">
             <span className="text-white font-black">M</span>
           </div>
-          <span className="font-bold text-[#0a1628] text-lg">Mabati Roofing</span>
+          <span className="font-bold text-[#0a1628] text-lg">Roof Solutions</span>
         </Link>
 
         <div className="bg-white rounded-2xl border border-[#dde3f0] p-8 shadow-lg">

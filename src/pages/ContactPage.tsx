@@ -19,7 +19,7 @@ const ContactPage: React.FC = () => {
 
   const handleWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hello MRM Mabati Rolling Mills!
+    const msg = `Hello Roof Solutions!
 
 *Name:* ${form.name}
 *Phone:* ${form.phone}
@@ -54,7 +54,7 @@ ${form.message}`;
       title: "WhatsApp",
       value: "Order & Enquire",
       sub: "Available 24/7",
-      href: `https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your products.`,
+      href: `https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`,
       color: "bg-[#25D366]",
       bg: "bg-[#25D366]/10",
       text: "text-[#25D366]",
@@ -62,9 +62,9 @@ ${form.message}`;
     {
       icon: <Mail size={24} />,
       title: "Email",
-      value: "info@mrmkenya.online",
+      value: "info@rollingmills.online",
       sub: "Response within 24hrs",
-      href: "mailto:info@mrmkenya.online",
+      href: "mailto:info@rollingmills.online",
       color: "bg-[#d4a017]",
       bg: "bg-[#d4a017]/10",
       text: "text-[#d4a017]",
@@ -84,14 +84,14 @@ ${form.message}`;
   return (
     <>
     <SEOHead
-      title="Contact MRM Mabati Rolling Mills — Get a Free Roofing Quote"
-      description="Contact MRM Mabati Rolling Mills for a free quote on premium roofing materials. WhatsApp us, call us, or visit our offices in Nairobi. Fast delivery across all 47 counties in Kenya."
+      title="Contact Roof Solutions — Get a Free Roofing Quote"
+      description="Contact Roof Solutions for a free quote on premium roofing materials. WhatsApp us, call us, or visit our offices in Nairobi. Fast delivery across all 47 counties in Kenya."
       canonicalUrl="/contact"
       jsonLd={{
         "@type": "ContactPage",
         "mainEntity": {
           "@type": "RoofingContractor",
-          "name": "MRM Mabati Rolling Mills",
+          "name": "Roof Solutions",
           "telephone": "+254788873611",
           "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
         },
@@ -161,7 +161,7 @@ ${form.message}`;
               </div>
             </div>
             <a
-              href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your roofing products.`}
+              href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your roofing products.`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-colors whitespace-nowrap text-base shadow-lg shadow-[#25D366]/30"

@@ -77,7 +77,7 @@ export const Navbar: React.FC = () => {
         )}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-9">
             <div className={cn("flex items-center gap-6 text-xs", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>
-              <span>Kenya's Premier Roofing Materials Supplier</span>
+              <span>Independent roofing materials supplier in Kenya</span>
             </div>
             <div className="flex items-center gap-4 text-xs">
               <a href={`tel:+254${PHONE.replace(/^0/, "")}`} className={cn("flex items-center gap-1.5 transition-colors", theme === "dark" ? "text-[#6b7a9e] hover:text-white" : "text-[#6b7a9e] hover:text-[#0a1628]")}>
@@ -85,7 +85,7 @@ export const Navbar: React.FC = () => {
                 {PHONE}
               </a>
               <a
-                href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your products.`}
+                href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5d] transition-colors font-medium"
@@ -102,17 +102,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#2952a3] to-[#152b55] flex items-center justify-center shadow-lg group-hover:shadow-[#2952a3]/50 transition-shadow overflow-hidden">
-              <span className="text-white font-black text-xl leading-none">M</span>
-            </div>
-            <div className="leading-tight">
-              <div className={cn("font-black text-base leading-none tracking-tight", theme === "dark" ? "text-white" : "text-[#0a1628]")}>
-                MRM Mabati
-              </div>
-              <div className={cn("text-[10px] font-semibold tracking-[0.15em] uppercase mt-0.5", theme === "dark" ? "text-[#8e9bbf]" : "text-[#6b7a9e]")}>
-                Rolling Mills
-              </div>
-            </div>
+              <img src="/roof-solutions-logo.png" alt="Roof Solutions" className="h-10 w-auto max-w-[180px] object-contain" />
           </Link>
 
           {/* Desktop nav links */}
@@ -145,7 +135,7 @@ export const Navbar: React.FC = () => {
           {/* Desktop right actions */}
           <div className="hidden lg:flex items-center gap-3">
             <a
-              href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your products.`}
+              href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 bg-[#25D366] text-white text-sm font-bold rounded-xl hover:bg-[#1ebe5d] transition-colors shadow-lg shadow-[#25D366]/20"
@@ -324,7 +314,7 @@ export const Navbar: React.FC = () => {
 
             <div className={cn("pt-4 border-t mt-4 space-y-2", theme === "dark" ? "border-white/10" : "border-[#dde3f0]")}>
               <a
-                href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to enquire about your products.`}
+                href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-4 py-3 bg-[#25D366] text-white text-sm font-bold rounded-xl"

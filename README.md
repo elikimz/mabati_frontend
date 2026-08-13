@@ -1,4 +1,4 @@
-# Mabati Rolling Mills — Premium Frontend
+# Roof Solutions — Premium Frontend
 
 A production-ready React + TypeScript storefront and admin dashboard for the Mabati roofing products platform.
 

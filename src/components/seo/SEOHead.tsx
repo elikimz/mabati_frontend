@@ -14,9 +14,9 @@ interface SEOHeadProps {
   noIndex?: boolean;
 }
 
-const BASE_URL = "https://mrmkenya.online";
+const BASE_URL = "https://rollingmills.online";
 const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
-const SITE_NAME = "MRM Mabati Rolling Mills";
+const SITE_NAME = "Roof Solutions";
 
 export default function SEOHead({
   title,

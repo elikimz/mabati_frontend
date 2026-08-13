@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
-              href={`https://wa.me/${WHATSAPP}?text=Hello MRM Mabati Rolling Mills, I would like to get a quote for my roofing project.`}
+              href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to get a quote for my roofing project.`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 px-7 py-4 bg-[#25D366] text-white font-bold rounded-2xl hover:bg-[#1ebe5d] transition-colors shadow-xl shadow-[#25D366]/25 whitespace-nowrap text-base"
@@ -67,16 +67,10 @@ export const Footer: React.FC = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2952a3] to-[#152b55] flex items-center justify-center shadow-lg">
-                <span className="text-white font-black text-xl leading-none">M</span>
-              </div>
-              <div>
-                <div className={cn("font-black text-base leading-none", theme === "dark" ? "text-white" : "text-[#0a1628]")}>MRM Mabati</div>
-                <div className={cn("text-[10px] font-semibold tracking-[0.15em] uppercase mt-0.5", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>Rolling Mills</div>
-              </div>
+              <img src="/roof-solutions-logo.png" alt="Roof Solutions" className="h-12 w-auto max-w-[220px] object-contain" />
             </div>
             <p className={cn("text-sm leading-relaxed mb-6", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>
-              Kenya's premier roofing materials supplier. High-quality mabati sheets, gutters, ridge caps and roofing accessories for homes and commercial buildings.
+              Independent supplier of roofing sheets, gutters, ridge caps, and roofing accessories for homes and commercial buildings.
             </p>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-[#25D366] flex items-center justify-center hover:bg-[#1ebe5d] transition-colors">
@@ -92,7 +86,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className={cn("flex items-center gap-2 text-xs", theme === "dark" ? "text-[#4e5a7a]" : "text-[#6b7a9e]")}>
               <Shield size={12} className="text-[#2952a3]" />
-              <span>ISO Certified Quality Materials</span>
+              <span>Quality-focused product selection</span>
             </div>
           </div>
 
@@ -171,10 +165,10 @@ export const Footer: React.FC = () => {
                 <MapPin size={16} className="text-[#2952a3] mt-0.5 shrink-0" />
                 <div className="flex flex-col gap-1">
                   <span className={cn("text-sm leading-relaxed", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>
-                    Nairobi Mabati Shop
+                    Nairobi office
                   </span>
                   <span className={cn("text-sm leading-relaxed", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>
-                    Mombasa Safal Group
+                    Delivery across Kenya
                   </span>
                 </div>
               </li>
@@ -211,7 +205,7 @@ export const Footer: React.FC = () => {
               <li className="flex items-center gap-3">
                 <Mail size={16} className="text-[#2952a3] shrink-0" />
                 <a
-                  href="mailto:info@mrmkenya.online"
+                  href="mailto:info@rollingmills.online"
                   className={cn(
                     "text-sm transition-colors",
                     theme === "dark"
@@ -219,7 +213,7 @@ export const Footer: React.FC = () => {
                       : "text-[#6b7a9e] hover:text-[#0a1628]"
                   )}
                 >
-                  info@mrmkenya.online
+                  info@rollingmills.online
                 </a>
               </li>
             </ul>
@@ -251,7 +245,7 @@ export const Footer: React.FC = () => {
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className={cn("text-xs", theme === "dark" ? "text-[#4e5a7a]" : "text-[#6b7a9e]")}>
-            © {new Date().getFullYear()} MRM Mabati Rolling Mills. All rights reserved.
+            © {new Date().getFullYear()} Roof Solutions. All rights reserved.
           </p>
           <p className={cn("text-xs", theme === "dark" ? "text-[#4e5a7a]" : "text-[#6b7a9e]")}>
             Premium Roofing Solutions Across Kenya
