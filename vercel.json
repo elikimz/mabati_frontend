@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://cementapi-azhrhpgdexc0f0ck.southafricanorth-01.azurewebsites.net/api/$1" },
-    { "source": "/sitemap.xml", "destination": "https://cementapi-azhrhpgdexc0f0ck.southafricanorth-01.azurewebsites.net/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "https://cementapi-azhrhpgdexc0f0ck.southafricanorth-01.azurewebsites.net/robots.txt" },
+    { "source": "/api/(.*)", "destination": "https://mabati-tt8z.onrender.com/$1" },
+    { "source": "/sitemap.xml", "destination": "https://mabati-tt8z.onrender.com/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "https://mabati-tt8z.onrender.com/robots.txt" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

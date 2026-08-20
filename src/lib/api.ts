@@ -27,7 +27,7 @@ import type {
 } from "../types";
 
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8000",
+  baseURL: import.meta.env.VITE_API_URL || "https://mabati-tt8z.onrender.com",
   headers: { "Content-Type": "application/json" },
 });
 
