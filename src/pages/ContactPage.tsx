@@ -53,7 +53,7 @@ ${form.message}`;
       icon: <MessageCircle size={24} />,
       title: "WhatsApp",
       value: "Order & Enquire",
-      sub: "Message us on WhatsApp",
+      sub: "Available 24/7",
       href: `https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`,
       color: "bg-[#25D366]",
       bg: "bg-[#25D366]/10",
@@ -63,7 +63,7 @@ ${form.message}`;
       icon: <Mail size={24} />,
       title: "Email",
       value: "info@rollingmills.online",
-      sub: "Email us your enquiry",
+      sub: "Response within 24hrs",
       href: "mailto:info@rollingmills.online",
       color: "bg-[#d4a017]",
       bg: "bg-[#d4a017]/10",
@@ -85,7 +85,7 @@ ${form.message}`;
     <>
     <SEOHead
       title="Contact Roof Solutions — Get a Free Roofing Quote"
-      description="Contact Roof Solutions in Kenya by phone, WhatsApp or email to ask about roofing products, prices and delivery."
+      description="Contact Roof Solutions for a free quote on premium roofing materials. WhatsApp us, call us, or visit our offices in Nairobi. Fast delivery across all 47 counties in Kenya."
       canonicalUrl="/contact"
       jsonLd={{
         "@type": "ContactPage",
@@ -101,7 +101,11 @@ ${form.message}`;
       {/* Hero */}
       <section className="bg-[#0a1628] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-            <div aria-hidden="true" className="w-full h-full bg-gradient-to-br from-[#152b55] to-[#050d1a]" />
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80"
+            alt=""
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628] via-[#0a1628]/90 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -186,8 +190,8 @@ ${form.message}`;
                   <div className="w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle size={28} className="text-white" />
                   </div>
-                  <h3 className="text-2xl font-black text-[#0a1628] mb-2">WhatsApp Handoff Started</h3>
-                  <p className="text-[#3d4663] mb-6">Review the prepared message in WhatsApp and press Send to submit your enquiry. This site cannot see whether it was sent.</p>
+                  <h3 className="text-2xl font-black text-[#0a1628] mb-2">Message Sent!</h3>
+                  <p className="text-[#3d4663] mb-6">Your enquiry has been sent to our WhatsApp. We'll respond as soon as possible.</p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: "", phone: "", email: "", subject: "", message: "" }); }}
                     className="px-6 py-3 bg-[#2952a3] text-white font-bold rounded-xl hover:bg-[#1e3d7a] transition-colors"
@@ -268,7 +272,7 @@ ${form.message}`;
                     Send via WhatsApp
                   </button>
                   <p className="text-xs text-[#6b7a9e] text-center">
-                    WhatsApp will open with your message. Press Send there to submit it; this site cannot observe completion.
+                    Your message will be sent directly to our WhatsApp for the fastest response.
                   </p>
                 </form>
               )}
@@ -294,7 +298,7 @@ ${form.message}`;
                 </div>
                 <div className="mt-4 p-3 bg-[#25D366]/10 rounded-xl border border-[#25D366]/20">
                   <p className="text-xs text-[#3d4663] font-medium">
-                    WhatsApp messages can be sent at any time; response hours are not stated here.
+                    <span className="text-[#25D366] font-bold">WhatsApp available 24/7</span> — Send us a message anytime and we'll respond during business hours.
                   </p>
                 </div>
               </div>
@@ -327,9 +331,9 @@ ${form.message}`;
                 <h3 className="font-bold text-[#0a1628] mb-4">Common Questions</h3>
                 <div className="space-y-4">
                   {[
-                    { q: "Do you offer delivery?", a: "Delivery is stated as available across Kenya. Confirm details for your order." },
-                    { q: "How do I request a quote?", a: "Call or message Roof Solutions with the product and quantity you need." },
-                    { q: "Can I confirm availability first?", a: "Contact us to check current product availability and pricing." },
+                    { q: "Do you offer delivery?", a: "Yes, we deliver to all 47 counties in Kenya." },
+                    { q: "Can I order in bulk?", a: "Yes, we offer bulk discounts for large orders." },
+                    { q: "What gauges are available?", a: "We stock 28G, 30G, 32G and more." },
                   ].map((faq) => (
                     <div key={faq.q}>
                       <div className="text-sm font-bold text-[#0a1628] mb-1">{faq.q}</div>

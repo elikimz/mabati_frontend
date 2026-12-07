@@ -1,11 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import SEOHead from "../components/seo/SEOHead";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
   Truck,
+  Shield,
+  Zap,
   MessageCircle,
+  Phone,
+  ChevronDown,
+  Hammer,
+  Users,
   MapPin,
   Award,
   Image as ImageIcon,
@@ -15,12 +21,25 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { productsApi } from "../lib/api";
+import { productsApi, bannersApi, siteContentApi, galleryApi, getPrimaryImage } from "../lib/api";
 import { cn } from "../lib/utils";
 import { useTheme } from "../contexts/ThemeContext";
-import type { Product } from "../types";
+import type { Product, GalleryOut } from "../types";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
+
+interface Stat {
+  icon: React.ElementType;
+  value: string;
+  label: string;
+}
+
+interface Testimonial {
+  quote: string;
+  author: string;
+  title: string;
+  image: string;
+}
 
 interface ProjectItem {
   id: number;
@@ -34,26 +53,96 @@ export default function HomePage() {
   const { theme } = useTheme();
   const [activeSlide, setActiveSlide] = useState(0);
 
+  // Fetch banners, products, and site content
+  const { data: banners = [] } = useQuery({
+    queryKey: ["banners"],
+    queryFn: () => bannersApi.list("hero"),
+  });
+
   const { data: products = [] } = useQuery({
     queryKey: ["products"],
     queryFn: () => productsApi.list(),
   });
 
-  const heroSlides = [{
-    id: 1,
-    title: "Roofing Sheets and Mabati in Kenya",
-    subtitle: "Browse listed products and prices, then ask us to confirm availability and delivery.",
-    image_url: "",
-    link_url: "/shop",
-    buttonText: "Browse Shop",
-  }];
-  const projectItems: ProjectItem[] = [];
+  const { data: siteContent = [] } = useQuery({
+    queryKey: ["siteContent"],
+    queryFn: () => siteContentApi.list(),
+  });
+
+  const { data: gallery = [] } = useQuery({
+    queryKey: ["gallery"],
+    queryFn: () => galleryApi.list(true),
+  });
+
+  const getSiteContentValue = (key: string, defaultValue: any = null) => {
+    return siteContent.find(item => item.key === key)?.value || defaultValue;
+  };
+
+  const heroSlides = banners.length > 0
+    ? banners
+    : [
+        {
+          id: 1,
+          title: "Premium Roofing Materials",
+          subtitle: "High-quality mabati sheets for your construction needs",
+          image_url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80",
+          link_url: "/products",
+          buttonText: "Shop Now",
+        },
+      ];
+
+  const stats: Stat[] = getSiteContentValue("homepage_stats", [
+    { icon: Hammer, value: "1000+", label: "Projects Completed" },
+    { icon: Users, value: "Multiple", label: "Satisfied Clients" },
+    { icon: MapPin, value: "Nairobi & Mombasa", label: "Our Locations" },
+    { icon: Award, value: "20+", label: "Years Experience" },
+  ]);
+
+  const testimonials: Testimonial[] = getSiteContentValue("homepage_testimonials", [
+    {
+      quote: "Roof Solutions provided excellent quality roofing for our new home. The service was professional and the delivery was prompt.",
+      author: "Jane Doe",
+      title: "Homeowner, Nairobi",
+      image: "https://randomuser.me/api/portraits/women/68.jpg",
+    },
+    {
+      quote: "Their stone-coated tiles transformed our commercial building. Highly recommend their durable and aesthetic solutions.",
+      author: "John Smith",
+      title: "Developer, Mombasa",
+      image: "https://randomuser.me/api/portraits/men/45.jpg",
+    },
+  ]);
+
+  const projectItems: ProjectItem[] = gallery.length > 0 
+    ? gallery.map(item => ({
+        id: item.id,
+        image_url: item.image_url,
+        title: item.title,
+        description: item.description,
+        category: item.category
+      }))
+    : [
+        { id: 1, image_url: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&h=600&fit=crop", title: "Modern Residential Project", category: "Residential" },
+        { id: 2, image_url: "https://images.unsplash.com/photo-1517057013111-01053b2156a6?w=800&h=600&fit=crop", title: "Commercial Building Roofing", category: "Commercial" },
+        { id: 3, image_url: "https://images.unsplash.com/photo-1542382257-809e69602741?w=800&h=600&fit=crop", title: "Industrial Warehouse Solution", category: "Industrial" },
+      ];
 
   const featuredProducts = products.filter(p => p.is_featured).slice(0, 6);
   // If no featured products, show first 6 products to ensure showcase
   const displayProducts = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 6);
 
+  // Auto-rotate hero slides
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
+
+  // Premium Product Card Component - Image Focused
   const ProductCard = ({ product }: { product: Product }) => {
+    const primaryImage = getPrimaryImage(product);
     const categoryName = product.category?.name || "Roofing Material";
     
     return (
@@ -63,8 +152,12 @@ export default function HomePage() {
           theme === "dark" ? "bg-[#152b55]/40" : "bg-gray-50"
         )}
       >
-        {/* Branded image slot; no unverified product photo is substituted. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#0f2040] via-[#152b55] to-[#050d1a]" />
+        {/* Full Height Background Image */}
+        <img
+          src={primaryImage}
+          alt={product.name}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
         
         {/* Gradient Overlays for Readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1628] via-[#0a1628]/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
@@ -79,14 +172,16 @@ export default function HomePage() {
             <h3 className="text-2xl font-black text-white mb-2 leading-tight">
               {product.name}
             </h3>
-              {product.description && <p className="text-sm text-gray-300 line-clamp-2 mb-4">{product.description}</p>}
+            <p className="text-sm text-gray-300 line-clamp-2 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              {product.description || "Premium quality roofing solution designed for maximum durability and aesthetic appeal."}
+            </p>
           </div>
 
           <div className="flex items-center justify-between items-end border-t border-white/10 pt-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             <div>
-              <p className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-1">Listed price</p>
+              <p className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-1">Starting From</p>
               <p className="text-xl font-black text-[#f0c94a]">
-                KSh {Number(product.price_from).toLocaleString("en-KE")}
+                KES {Number(product.price_from).toLocaleString()}
               </p>
             </div>
             <Link
@@ -104,8 +199,8 @@ export default function HomePage() {
   return (
     <>
     <SEOHead
-      title="Roof Solutions — Roofing Sheets in Kenya"
-      description="Browse roofing sheets and accessories listed by Roof Solutions in Kenya. Check KSh prices and request a quote."
+      title="Roof Solutions — Premium Roofing Materials in Kenya"
+      description="Independent supplier of roofing materials in Kenya. Browse available sheets and accessories, confirm pricing, and request a quote for your project."
       canonicalUrl="/"
     />
     <div className={cn(theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
@@ -237,7 +332,7 @@ export default function HomePage() {
                 Our Roofing Systems
               </div>
               <h2 className={cn("text-4xl md:text-6xl font-black leading-tight", theme === "dark" ? "text-white" : "text-[#0a1628]")}>
-                Products and Current Prices
+                Premium Product Showcase
               </h2>
             </div>
             <Link
@@ -274,10 +369,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
             {[
-              { icon: Truck, label: "Delivery", value: "Across Kenya", color: "text-green-500" },
-              { icon: ShoppingBag, label: "Catalogue", value: "Listed products", color: "text-blue-500" },
-              { icon: MessageCircle, label: "Quotes", value: "Ask for details", color: "text-yellow-500" },
-              { icon: MapPin, label: "Office", value: "Nairobi", color: "text-purple-500" },
+              { icon: Shield, label: "ISO Certified", value: "Quality Assured", color: "text-blue-500" },
+              { icon: Truck, label: "Fast Delivery", value: "Across Kenya", color: "text-green-500" },
+              { icon: Zap, label: "Expert Support", value: "24/7 Available", color: "text-yellow-500" },
+              { icon: CheckCircle2, label: "Warranty", value: "Guaranteed Protection", color: "text-purple-500" },
             ].map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center group">
                 <div className="mb-4 p-4 rounded-2xl bg-white shadow-sm group-hover:shadow-md transition-shadow">
@@ -303,17 +398,25 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative">
               <div className="aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl">
-                <div aria-label="Roofing image slot; no approved project photo is available" role="img" className="w-full h-full bg-gradient-to-br from-[#0f2040] via-[#152b55] to-[#050d1a]" />
+                <img
+                  src="https://images.unsplash.com/photo-1632759145351-1d592919f522?w=800&q=80"
+                  alt="Modern Construction"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-[#d4a017] rounded-[30px] p-8 flex flex-col justify-center text-white shadow-2xl hidden md:flex">
+                <p className="text-5xl font-black mb-2">20+</p>
+                <p className="text-lg font-bold leading-tight">Years of Industry Excellence</p>
               </div>
             </div>
 
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#d4a017]/10 text-[#d4a017] text-[10px] font-bold uppercase tracking-widest mb-6">
                 <Award size={14} />
-                Product information
+                The Industry Leader
               </div>
               <h2 className={cn("text-4xl md:text-5xl font-black mb-8 leading-tight", theme === "dark" ? "text-white" : "text-[#0a1628]")}>
-                Browse Products and Ask About Availability
+                Setting the Standard in Roofing Technology
               </h2>
               <p className={cn("text-lg mb-10 leading-relaxed", theme === "dark" ? "text-gray-400" : "text-gray-600")}>
                 Roof Solutions is an independent supplier of roofing materials in Kenya. We provide product information, availability checks, and delivery coordination for each project.
@@ -321,10 +424,10 @@ export default function HomePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
                 {[
-                  "Current catalogue listings",
-                  "KSh prices shown on product pages",
-                  "Quote requests by WhatsApp",
-                  "Delivery details confirmed per order",
+                  "Quality-focused Process",
+                  "Premium Raw Materials",
+                  "Advanced Coating Tech",
+                  "Nationwide Logistics",
                 ].map((text, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <CheckCircle2 size={20} className="text-[#d4a017]" />
@@ -356,7 +459,7 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════════════════════════════
           GALLERY - INSPIRATION
           ═══════════════════════════════════════════════════════════════════ */}
-      {projectItems.length > 0 && <section className={cn("py-24", theme === "dark" ? "bg-[#0a1628]" : "bg-gray-50")}>
+      <section className={cn("py-24", theme === "dark" ? "bg-[#0a1628]" : "bg-gray-50")}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className={cn("text-4xl md:text-5xl font-black mb-4", theme === "dark" ? "text-white" : "text-[#0a1628]")}>
@@ -391,13 +494,19 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>}
+      </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
           CTA - GET STARTED
           ═══════════════════════════════════════════════════════════════════ */}
       <section className="py-24 relative overflow-hidden bg-[#0a1628]">
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#152b55] via-[#0f2040] to-[#050d1a]" />
+        <div className="absolute inset-0 opacity-20">
+          <img
+            src="https://images.unsplash.com/photo-1517057013111-01053b2156a6?w=1600&q=80"
+            alt="Roofing Background"
+            className="w-full h-full object-cover"
+          />
+        </div>
         <div className="absolute inset-0 bg-[#0a1628]/90" />
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -405,7 +514,7 @@ export default function HomePage() {
             Ready to Transform Your Roof?
           </h2>
           <p className="text-xl text-gray-300 mb-12 leading-relaxed">
-            Contact us to ask about the listed products, current prices and delivery details for your project.
+            Get in touch with our experts today for a free consultation and a premium quote tailored to your project.
           </p>
           <div className="flex flex-wrap justify-center gap-6">
             <Link

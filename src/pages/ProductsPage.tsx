@@ -131,8 +131,8 @@ export default function ProductsPage() {
   return (
     <>
     <SEOHead
-      title="Roofing Products & Prices in Kenya"
-      description="Browse listed roofing products and KSh prices from Roof Solutions in Kenya. Check availability and request a quote."
+      title="Roofing Materials Catalog — Box Profile, Corrugated, Tile & Stone Coated"
+      description="Browse our full catalog of premium roofing materials. Box profile, corrugated, tile profile, and stone-coated mabati sheets in all gauges and colors. Get a free quote from Roof Solutions."
       canonicalUrl="/products"
     />
     <div className={cn(theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
@@ -148,7 +148,7 @@ export default function ProductsPage() {
             Our Products
           </h1>
           <p className="text-xl text-white/90 max-w-2xl mx-auto">
-            Browse listed products and prices; ask us to confirm availability.
+            Premium roofing materials for every project and budget
           </p>
         </div>
       </section>
@@ -566,7 +566,7 @@ export default function ProductsPage() {
                               "text-sm font-semibold",
                               theme === "dark" ? "text-[#8e9bbf]" : "text-[#6b7a9e]"
                             )}>
-                              {product.variations?.length ? "From " : ""}KSh {Number(product.price_from).toLocaleString("en-KE")}{productUnit(product) ? ` / ${productUnit(product)}` : ""}
+                              {product.variations?.length ? "From " : ""}KES {Number(product.price_from).toLocaleString()}{productUnit(product) ? ` / ${productUnit(product)}` : ""}
                             </div>
                           )}
                           {product.variations?.length ? <div className="text-xs text-[#2952a3] font-semibold mt-1">{product.variations.length} priced option{product.variations.length === 1 ? "" : "s"}</div> : null}
@@ -658,7 +658,7 @@ export default function ProductsPage() {
                             "text-lg font-bold",
                             theme === "dark" ? "text-white" : "text-[#0a1628]"
                           )}>
-                            {product.variations?.length ? "From " : ""}KSh {Number(product.price_from).toLocaleString("en-KE")}
+                            {product.variations?.length ? "From " : ""}KES {Number(product.price_from).toLocaleString()}
                           </div>
                         )}
                         {productUnit(product) && <div className={cn("text-xs mt-0.5", theme === "dark" ? "text-[#8e9bbf]" : "text-[#6b7a9e]")}>per {productUnit(product)}</div>}
