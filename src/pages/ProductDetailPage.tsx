@@ -5,20 +5,17 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Check,
-  ChevronLeft,
   ChevronRight,
   MessageCircle,
   Package,
   Shield,
   Star,
   Truck,
-  ZoomIn,
 } from "lucide-react";
 import {
   formatPriceRange,
   generateOrderMessage,
   generateWhatsAppUrl,
-  getPrimaryImage,
   productsApi,
 } from "../lib/api";
 import { useTheme } from "../contexts/ThemeContext";
@@ -30,7 +27,7 @@ const variationPrice = (variation: ProductVariation) =>
   Number(variation.effective_price || variation.discount_price || variation.price);
 
 const formatVariationPrice = (variation: ProductVariation) =>
-  `KES ${variationPrice(variation).toLocaleString("en-KE")}`;
+  `KSh ${variationPrice(variation).toLocaleString("en-KE")}`;
 
 const variationTitle = (variation: ProductVariation) =>
   variation.name || [variation.gauge && `Gauge ${variation.gauge}`, variation.size_label, variation.color]
@@ -43,31 +40,9 @@ const variationSize = (variation: ProductVariation) =>
     .join(" × ") || "Made to order";
 
 // ─── Image Gallery ────────────────────────────────────────────────────────────
-const ImageGallery: React.FC<{ product: Product }> = ({ product }) => {
-  const allImages = [
-    ...(product.images || []),
-    ...(product.image_url && !product.images?.find((image) => image.image_url === product.image_url)
-      ? [{ id: -1, product_id: product.id, image_url: product.image_url, is_primary: false, display_order: 99 }]
-      : []),
-  ];
-  const fallback = "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80";
-  const images = allImages.length ? allImages : [{ id: -1, product_id: product.id, image_url: fallback, is_primary: true, display_order: 0 }];
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [zoomed, setZoomed] = useState(false);
-
-  return (
-    <div className="space-y-4">
-      <div className="relative rounded-2xl overflow-hidden bg-[#f0f3f9] aspect-[4/3] cursor-zoom-in" onClick={() => setZoomed(true)}>
-        <img src={images[activeIndex]?.image_url || fallback} alt={product.name} className="w-full h-full object-cover" />
-        <button type="button" className="absolute top-4 right-4 p-2 bg-white/80 rounded-xl text-[#0a1628] hover:bg-white" aria-label="Zoom image"><ZoomIn size={16} /></button>
-        {images.length > 1 && <><button type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((index) => (index - 1 + images.length) % images.length); }} className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-white/80 rounded-xl text-[#0a1628] hover:bg-white" aria-label="Previous image"><ChevronLeft size={18} /></button><button type="button" onClick={(event) => { event.stopPropagation(); setActiveIndex((index) => (index + 1) % images.length); }} className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-white/80 rounded-xl text-[#0a1628] hover:bg-white" aria-label="Next image"><ChevronRight size={18} /></button></>}
-        {images.length > 1 && <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5">{images.map((_, index) => <button type="button" key={index} onClick={(event) => { event.stopPropagation(); setActiveIndex(index); }} className={`w-2 h-2 rounded-full ${index === activeIndex ? "bg-white" : "bg-white/50"}`} aria-label={`Show image ${index + 1}`} />)}</div>}
-      </div>
-      {images.length > 1 && <div className="flex gap-3 overflow-x-auto pb-1">{images.map((image, index) => <button type="button" key={image.id} onClick={() => setActiveIndex(index)} className={`shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 ${index === activeIndex ? "border-[#2952a3]" : "border-[#dde3f0] hover:border-[#2952a3]/50"}`}><img src={image.image_url} alt="" className="w-full h-full object-cover" /></button>)}</div>}
-      {zoomed && <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={() => setZoomed(false)}><img src={images[activeIndex]?.image_url || fallback} alt={product.name} className="max-w-full max-h-full object-contain rounded-xl" /><button type="button" className="absolute top-4 right-4 text-white text-2xl font-bold" onClick={() => setZoomed(false)} aria-label="Close image">×</button></div>}
-    </div>
-  );
-};
+const ImageGallery: React.FC<{ product: Product }> = ({ product }) => (
+  <div role="img" aria-label={`Product image slot for ${product.name}; no approved local photo is available`} className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#0f2040] via-[#152b55] to-[#050d1a]" />
+);
 
 // ─── Variation Comparison ─────────────────────────────────────────────────────
 const VariationComparison: React.FC<{
@@ -137,7 +112,7 @@ const WhatsAppOrderForm: React.FC<{ product: Product; selectedVariation: Product
 const RelatedProducts: React.FC<{ productId: number }> = ({ productId }) => {
   const { data: related } = useQuery({ queryKey: ["products", productId, "related"], queryFn: () => productsApi.related(productId, 4) });
   if (!related?.length) return null;
-  return <section className="mt-16 pt-12 border-t border-[#dde3f0]"><h2 className="text-2xl font-black text-[#0a1628] mb-8">Similar Products</h2><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">{related.map((item) => <Link key={item.id} to={`/products/${item.slug || item.id}`} className="bg-white rounded-2xl border border-[#dde3f0] overflow-hidden hover:shadow-lg hover:border-[#2952a3]/20 transition-all group"><div className="h-40 overflow-hidden bg-[#f0f3f9]"><img src={getPrimaryImage(item)} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" /></div><div className="p-4"><h3 className="font-bold text-[#0a1628] text-sm mb-1 line-clamp-2 group-hover:text-[#2952a3]">{item.name}</h3><div className="text-sm font-black text-[#2952a3]">{formatPriceRange(item)}</div></div></Link>)}</div></section>;
+  return <section className="mt-16 pt-12 border-t border-[#dde3f0]"><h2 className="text-2xl font-black text-[#0a1628] mb-8">Similar Products</h2><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">{related.map((item) => <Link key={item.id} to={`/products/${item.slug || item.id}`} className="bg-white rounded-2xl border border-[#dde3f0] overflow-hidden hover:shadow-lg hover:border-[#2952a3]/20 transition-all group"><div aria-hidden="true" className="h-40 bg-gradient-to-br from-[#0f2040] via-[#152b55] to-[#050d1a]" /><div className="p-4"><h3 className="font-bold text-[#0a1628] text-sm mb-1 line-clamp-2 group-hover:text-[#2952a3]">{item.name}</h3><div className="text-sm font-black text-[#2952a3]">{formatPriceRange(item)}</div></div></Link>)}</div></section>;
 };
 
 const ProductDetailPage: React.FC = () => {
@@ -159,36 +134,29 @@ const ProductDetailPage: React.FC = () => {
   ].filter((item) => item.value);
 
   const canonicalUrl = `/products/${product.slug || product.id}`;
-  const ogImage = getPrimaryImage(product);
+  const ogImage = "https://www.rollingmills.online/open-graph.png";
 
   // Build Product JSON-LD structured data
   const productJsonLd = {
     "@type": "Product",
     "name": product.name,
-    "description": product.description || `${product.name} - Premium roofing material from Roof Solutions`,
-    "brand": { "@type": "Brand", "name": product.brand || "Roof Solutions" },
-    "category": product.category?.name || "Roofing Materials",
-    "image": ogImage,
+    ...(product.description ? { "description": product.description } : {}),
+    ...(product.brand ? { "brand": { "@type": "Brand", "name": product.brand } } : {}),
+    ...(product.category?.name ? { "category": product.category.name } : {}),
     "sku": selectedVariation?.sku || product.variations?.[0]?.sku || undefined,
     "offers": {
-      "@type": "Offer",
+      "@type": product.price_to ? "AggregateOffer" : "Offer",
       "priceCurrency": "KES",
-      "price": String(Number(product.price_from || 0)),
+      ...(product.price_to
+        ? { "lowPrice": String(Number(product.price_from)), "highPrice": String(Number(product.price_to)) }
+        : { "price": String(Number(product.price_from)) }),
       "availability": product.stock_quantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      "url": `https://rollingmills.online/products/${product.slug || product.id}`,
-      "seller": {
-        "@type": "Organization",
-        "name": "Roof Solutions",
-      },
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "200",
+      "url": `https://www.rollingmills.online/products/${product.slug || product.id}`,
+      "seller": { "@type": "Organization", "name": "Roof Solutions" },
     },
   };
 
-  return <div className="min-h-screen bg-[#f8fafc]"><SEOHead title={product.name} description={product.description || `Buy ${product.name} — Premium roofing material from Kenya's independent supplier. Price from KES ${Number(product.price_from || 0).toLocaleString()}. Get a free quote today.`} canonicalUrl={canonicalUrl} ogImage={ogImage} ogType="product" jsonLd={productJsonLd} /><div className="bg-white border-b border-[#dde3f0]"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div className="flex items-center gap-2 text-sm text-[#6b7a9e]"><Link to="/" className="hover:text-[#0a1628]">Home</Link><ChevronRight size={14} /><Link to="/products" className="hover:text-[#0a1628]">Products</Link><ChevronRight size={14} /><span className="text-[#0a1628] font-medium truncate max-w-xs">{product.name}</span></div></div></div><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><Link to="/products" className="inline-flex items-center gap-2 text-[#6b7a9e] hover:text-[#0a1628] text-sm mb-8"><ArrowLeft size={16} />Back to Products</Link><div className="grid grid-cols-1 lg:grid-cols-2 gap-12"><ImageGallery product={product} /><div>{product.category && <div className="text-xs font-bold text-[#2952a3] uppercase tracking-widest mb-3">{product.category.name}</div>}<h1 className="text-3xl lg:text-4xl font-black text-[#0a1628] mb-4">{product.name}</h1><div className="flex items-center gap-3 mb-6"><span className={`px-3 py-1 rounded-full text-xs font-bold ${stockStatus.color}`}>{stockStatus.label}</span>{product.is_featured && <span className="px-3 py-1 rounded-full text-xs font-bold text-[#2952a3] bg-[#e8edf8]">Featured Product</span>}</div><div className="bg-[#f0f3f9] rounded-2xl p-5 mb-6"><div className="text-sm text-[#6b7a9e] mb-1">{availableVariations.length ? `From ${availableVariations.length} available option${availableVariations.length === 1 ? "" : "s"}` : product.price_to ? "Price Range" : "Starting from"}</div><div className="text-3xl font-black text-[#0a1628] mb-1">{formatPriceRange(product)}</div>{selectedVariation && <p className="text-xs text-[#2952a3] font-semibold">Selected option: {formatVariationPrice(selectedVariation)} per {selectedVariation.unit}</p>}{availableVariations.length > 1 && <p className="text-xs text-[#6b7a9e] mt-2">Prices are shown by option below; select your gauge or size before requesting a quote.</p>}</div>{product.description && <p className="text-[#6b7a9e] leading-relaxed mb-6">{product.description}</p>}{productSpecs.length > 0 && <div className="mb-6"><h3 className="font-bold text-[#0a1628] mb-3">Product Specifications</h3><div className="grid grid-cols-2 gap-2">{productSpecs.map((spec) => <div key={spec.label} className="flex justify-between items-center py-2 border-b border-[#f0f3f9]"><span className="text-xs font-semibold text-[#6b7a9e]">{spec.label}</span><span className="text-xs font-bold text-[#0a1628]">{spec.value}</span></div>)}</div></div>}<div className="flex flex-wrap gap-3 mb-8">{[{ icon: <Shield size={14} />, label: "Quality Guaranteed" }, { icon: <Truck size={14} />, label: "Fast Delivery" }, { icon: <Star size={14} />, label: "Trusted Supplier" }].map((badge) => <div key={badge.label} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#f0f3f9] rounded-full text-xs font-semibold text-[#3d4663]"><span className="text-[#2952a3]">{badge.icon}</span>{badge.label}</div>)}</div><WhatsAppOrderForm product={product} selectedVariation={selectedVariation} /></div></div><div className="mt-10 max-w-3xl"><VariationComparison variations={availableVariations} selectedVariation={selectedVariation} onSelect={setSelectedVariationId} /></div><RelatedProducts productId={product.id} /></div></div>;
+  return <div className="min-h-screen bg-[#f8fafc]"><SEOHead title={product.name} description={product.description || `${product.name} price in Kenya. Listed price: KSh ${Number(product.price_from || 0).toLocaleString("en-KE")}. Request a quote.`} canonicalUrl={canonicalUrl} ogImage={ogImage} ogType="product" jsonLd={productJsonLd} /><div className="bg-white border-b border-[#dde3f0]"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div className="flex items-center gap-2 text-sm text-[#6b7a9e]"><Link to="/" className="hover:text-[#0a1628]">Home</Link><ChevronRight size={14} /><Link to="/products" className="hover:text-[#0a1628]">Products</Link><ChevronRight size={14} /><span className="text-[#0a1628] font-medium truncate max-w-xs">{product.name}</span></div></div></div><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><Link to="/products" className="inline-flex items-center gap-2 text-[#6b7a9e] hover:text-[#0a1628] text-sm mb-8"><ArrowLeft size={16} />Back to Products</Link><div className="grid grid-cols-1 lg:grid-cols-2 gap-12"><ImageGallery product={product} /><div>{product.category && <div className="text-xs font-bold text-[#2952a3] uppercase tracking-widest mb-3">{product.category.name}</div>}<h1 className="text-3xl lg:text-4xl font-black text-[#0a1628] mb-4">{product.name}</h1><div className="flex items-center gap-3 mb-6"><span className={`px-3 py-1 rounded-full text-xs font-bold ${stockStatus.color}`}>{stockStatus.label}</span>{product.is_featured && <span className="px-3 py-1 rounded-full text-xs font-bold text-[#2952a3] bg-[#e8edf8]">Featured Product</span>}</div><div className="bg-[#f0f3f9] rounded-2xl p-5 mb-6"><div className="text-sm text-[#6b7a9e] mb-1">{availableVariations.length ? `From ${availableVariations.length} available option${availableVariations.length === 1 ? "" : "s"}` : product.price_to ? "Price Range" : "Starting from"}</div><div className="text-3xl font-black text-[#0a1628] mb-1">{formatPriceRange(product)}</div>{selectedVariation && <p className="text-xs text-[#2952a3] font-semibold">Selected option: {formatVariationPrice(selectedVariation)} per {selectedVariation.unit}</p>}{availableVariations.length > 1 && <p className="text-xs text-[#6b7a9e] mt-2">Prices are shown by option below; select your gauge or size before requesting a quote.</p>}</div>{product.description && <p className="text-[#6b7a9e] leading-relaxed mb-6">{product.description}</p>}{productSpecs.length > 0 && <div className="mb-6"><h3 className="font-bold text-[#0a1628] mb-3">Product Specifications</h3><div className="grid grid-cols-2 gap-2">{productSpecs.map((spec) => <div key={spec.label} className="flex justify-between items-center py-2 border-b border-[#f0f3f9]"><span className="text-xs font-semibold text-[#6b7a9e]">{spec.label}</span><span className="text-xs font-bold text-[#0a1628]">{spec.value}</span></div>)}</div></div>}<div className="flex flex-wrap gap-3 mb-8">{[{ icon: <Shield size={14} />, label: "Product details shown" }, { icon: <Truck size={14} />, label: "Delivery across Kenya" }, { icon: <Star size={14} />, label: "Quote by WhatsApp" }].map((badge) => <div key={badge.label} className="flex items-center gap-1.5 px-3 py-1.5 bg-[#f0f3f9] rounded-full text-xs font-semibold text-[#3d4663]"><span className="text-[#2952a3]">{badge.icon}</span>{badge.label}</div>)}</div><WhatsAppOrderForm product={product} selectedVariation={selectedVariation} /></div></div><div className="mt-10 max-w-3xl"><VariationComparison variations={availableVariations} selectedVariation={selectedVariation} onSelect={setSelectedVariationId} /></div><RelatedProducts productId={product.id} /></div></div>;
 };
 
 export default ProductDetailPage;

@@ -43,24 +43,18 @@ const LoginPage: React.FC = () => {
     <div className="min-h-screen bg-[#f8fafc] flex">
       {/* Left panel */}
       <div className="hidden lg:flex lg:w-1/2 bg-[#0a1628] relative overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80&auto=format&fit=crop)",
-          }}
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#152b55] via-[#0f2040] to-[#050d1a] opacity-90" />
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           <Link to="/" className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2952a3] to-[#152b55] flex items-center justify-center">
-              <span className="text-white font-black text-lg">M</span>
+              <span className="sr-only">Roof Solutions</span>
             </div>
             <div>
               <span className="text-white font-bold text-lg leading-none block">
-                Mabati
+                Roof Solutions
               </span>
               <span className="text-[#6b7a9e] text-xs font-medium tracking-widest uppercase">
-                Roofing
+                Sign in
               </span>
             </div>
           </Link>
@@ -72,22 +66,8 @@ const LoginPage: React.FC = () => {
               <span className="text-gradient-gold">Roof Solutions</span>
             </h2>
             <p className="text-[#6b7a9e] text-lg leading-relaxed">
-              Independent independent roofing materials supplier in Kenya. Sign in to manage your
-              orders and access our full catalogue.
+              Sign in to manage the Roof Solutions website.
             </p>
-          </div>
-
-          <div className="flex gap-6">
-            {[
-              { value: "Multiple", label: "Products" },
-              { value: "Local", label: "Customers" },
-              { value: "47", label: "Counties" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-black text-white">{stat.value}</div>
-                <div className="text-[#6b7a9e] text-sm">{stat.label}</div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -98,7 +78,7 @@ const LoginPage: React.FC = () => {
           {/* Mobile logo */}
           <Link to="/" className="flex items-center gap-3 mb-8 lg:hidden">
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2952a3] to-[#152b55] flex items-center justify-center">
-              <span className="text-white font-black">M</span>
+              <span className="sr-only">Roof Solutions</span>
             </div>
             <span className="font-bold text-[#0a1628] text-lg">
               Roof Solutions

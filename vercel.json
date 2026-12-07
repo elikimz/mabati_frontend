@@ -1,9 +1,25 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/products", "destination": "/shop", "permanent": true },
+    { "source": "/products/1", "destination": "/products/box-profile", "permanent": true },
+    { "source": "/products/8", "destination": "/products/rubber-washers", "permanent": true },
+    { "source": "/products/2", "destination": "/products/mrm-galsheet-corrugated", "permanent": true },
+    { "source": "/products/7", "destination": "/products/roofing-nail", "permanent": true },
+    { "source": "/products/6", "destination": "/products/ridges", "permanent": true },
+    { "source": "/products/4", "destination": "/products/versatile", "permanent": true },
+    { "source": "/products/3", "destination": "/products/mrm-dumuzas", "permanent": true },
+    { "source": "/products/5", "destination": "/products/roman-tile", "permanent": true },
+    { "source": "/products/9", "destination": "/products/decra-guage26", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "https://mabati-tt8z.onrender.com/$1" },
-    { "source": "/sitemap.xml", "destination": "https://mabati-tt8z.onrender.com/sitemap.xml" },
-    { "source": "/robots.txt", "destination": "https://mabati-tt8z.onrender.com/robots.txt" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/admin", "destination": "/app.html" },
+    { "source": "/admin/(.*)", "destination": "/app.html" },
+    { "source": "/login", "destination": "/app.html" },
+    { "source": "/register", "destination": "/app.html" },
+    { "source": "/my-orders", "destination": "/app.html" }
   ],
   "headers": [
     {
@@ -16,12 +32,11 @@
       ]
     },
     {
-      "source": "/(.*)\\.(js|css|svg|woff2|woff|ttf|eot)",
+      "source": "/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
       ]
     }
   ]

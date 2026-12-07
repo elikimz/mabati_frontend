@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
               Ready to Start Your Roofing Project?
             </h3>
             <p className={cn("text-lg", theme === "dark" ? "text-[#b8c1d9]" : "text-white/90")}>
-              Get a free quote and expert advice from our roofing specialists.
+              Ask us about listed products, prices and delivery details.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-5">
-              <img src="/roof-solutions-logo.png" alt="Roof Solutions" className="h-12 w-auto max-w-[220px] object-contain" />
+              <img src="/roof-solutions-logo.webp" alt="Roof Solutions" className="h-12 w-auto max-w-[220px] object-contain" />
             </div>
             <p className={cn("text-sm leading-relaxed mb-6", theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]")}>
               Independent supplier of roofing sheets, gutters, ridge caps, and roofing accessories for homes and commercial buildings.
@@ -248,7 +248,7 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} Roof Solutions. All rights reserved.
           </p>
           <p className={cn("text-xs", theme === "dark" ? "text-[#4e5a7a]" : "text-[#6b7a9e]")}>
-            Premium Roofing Solutions Across Kenya
+            Roofing products and quote requests in Kenya
           </p>
         </div>
       </div>

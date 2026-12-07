@@ -61,7 +61,7 @@ const AdminLayout: React.FC = () => {
         </div>
         {!collapsed && (
           <div>
-            <div className="text-white font-black text-sm leading-none">Mabati</div>
+            <div className="text-white font-black text-sm leading-none">Roof Solutions</div>
             <div className="text-[#6b7a9e] text-xs">Admin Panel</div>
           </div>
         )}
@@ -127,11 +127,11 @@ const AdminLayout: React.FC = () => {
     <div className="flex h-screen bg-[#f0f3f9] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col bg-[#0a1628] transition-all duration-300 shrink-0 ${
-          collapsed ? "w-16" : "w-60"
+        className={`hidden lg:flex flex-col bg-[#0a1628] transition-all duration-300 ${
+          collapsed ? "w-20" : "w-64"
         }`}
       >
-        <SidebarContent />
+        {SidebarContent()}
         {/* Collapse toggle */}
         <button
           onClick={() => setCollapsed(!collapsed)}
@@ -153,7 +153,7 @@ const AdminLayout: React.FC = () => {
             >
               <X size={20} />
             </button>
-            <SidebarContent />
+            {SidebarContent()}
           </aside>
         </div>
       )}
