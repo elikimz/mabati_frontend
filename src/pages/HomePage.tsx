@@ -4,10 +4,8 @@ import { ArrowRight, Check, MapPin, MessageCircle, Phone, Ruler, Truck } from "l
 import SEOHead from "../components/seo/SEOHead";
 import { getPrimaryImage, productsApi } from "../lib/api";
 import type { Product } from "../types";
+import { BUSINESS, phoneHref, whatsappHref } from "../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
-const PHONE = "+254 788 873611";
-const phoneLink = "tel:+254788873611";
 
 function ProductCard({ product }: { product: Product }) {
   const image = getPrimaryImage(product);
@@ -56,7 +54,7 @@ export default function HomePage() {
   return (
     <>
       <SEOHead
-        title="Rolling Mills Mabati Factory | Mabati & Roofing in Kenya"
+        title="Mabati & Roofing Sheets in Kenya | Rolling Mills"
         description="Browse mabati and roofing products from Rolling Mills Mabati Factory. Ask for current pricing, sheet lengths and delivery or collection arrangements."
         canonicalUrl="/"
       />
@@ -84,12 +82,12 @@ export default function HomePage() {
                 <Link to="/products" className="inline-flex items-center gap-3 rounded-md bg-[#d4a441] px-6 py-4 font-bold text-[#17201c] transition hover:bg-[#e2b95e]">
                   Browse products <ArrowRight size={18} />
                 </Link>
-                <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rolling Mills Mabati Factory, I would like to enquire about mabati.")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-4 font-bold text-white transition hover:bg-white/20">
+                <a href={whatsappHref("Hello Rolling Mills Mabati Factory, I would like to enquire about mabati.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 py-4 font-bold text-white transition hover:bg-white/20">
                   <MessageCircle size={18} /> Ask on WhatsApp
                 </a>
               </div>
-              <a href={phoneLink} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white">
-                <Phone size={16} /> {PHONE}
+              <a href={phoneHref} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white">
+                <Phone size={16} /> {BUSINESS.phoneLocal}
               </a>
             </div>
           </div>
@@ -141,7 +139,7 @@ export default function HomePage() {
               <h2 className="mt-2 text-2xl font-black sm:text-3xl">Tell us what you’re building.</h2>
               <p className="mt-2 max-w-2xl text-white/80">Share the product, measurements and delivery location. We’ll confirm the available options with you.</p>
             </div>
-            <Link to="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-white px-6 py-4 font-bold text-[#173f3c] hover:bg-stone-100">Request a quotation <ArrowRight size={18} /></Link>
+            <div className="flex shrink-0 flex-wrap gap-3"><Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-4 font-bold text-[#173f3c] hover:bg-stone-100">Request a quotation <ArrowRight size={18} /></Link><a href={phoneHref} className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 px-6 py-4 font-bold text-white">Call {BUSINESS.phoneLocal}</a></div>
           </div>
         </section>
       </div>

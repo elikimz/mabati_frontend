@@ -14,6 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { productsApi, categoriesApi } from "../lib/api";
 import { cn } from "../lib/utils";
 import { useTheme } from "../contexts/ThemeContext";
+import { BUSINESS, phoneHref } from "../config";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
 
@@ -708,6 +709,7 @@ export default function ProductsPage() {
             <MessageCircle size={20} />
             Chat on WhatsApp
           </a>
+          <a href={phoneHref} className="mt-3 inline-flex items-center justify-center rounded-2xl border border-white/50 px-6 py-3 font-bold text-white">Call {BUSINESS.phoneLocal}</a>
         </div>
       </section>
     </div>

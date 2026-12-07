@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { CheckCircle, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import SEOHead from "../components/seo/SEOHead";
+import { BUSINESS, phoneHref, whatsappHref } from "../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
-const EMAIL = "sales@rollingmillsmabatifactory.site";
-const ADDRESS = "Eastern Bypass, Mombasa Road, Kenya";
+const EMAIL = BUSINESS.email;
+const ADDRESS = BUSINESS.address;
 
 const ContactPage: React.FC = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "", message: "" });
@@ -22,7 +22,7 @@ const ContactPage: React.FC = () => {
       "",
       form.message,
     ].join("\n");
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
     setPrepared(true);
   };
 
@@ -48,11 +48,11 @@ const ContactPage: React.FC = () => {
 
         <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <a href="tel:+254788873611" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
-              <Phone className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Call</p><p className="mt-1 font-bold">+254 788 873611</p>
+            <a href={phoneHref} className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <Phone className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Call</p><p className="mt-1 font-bold">{BUSINESS.phoneLocal}</p>
             </a>
-            <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
-              <MessageCircle className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">WhatsApp</p><p className="mt-1 font-bold">+254 788 873611</p>
+            <a href={whatsappHref("")} target="_blank" rel="noreferrer" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <MessageCircle className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">WhatsApp</p><p className="mt-1 font-bold">{BUSINESS.phoneLocal}</p>
             </a>
             <a href={`mailto:${EMAIL}`} className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
               <Mail className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Email</p><p className="mt-1 break-all text-sm font-bold">{EMAIL}</p>
