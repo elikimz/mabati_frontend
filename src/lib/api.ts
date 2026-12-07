@@ -258,9 +258,9 @@ export const formatPriceRange = (product: Product): string => {
   const from = parseFloat(product.price_from).toLocaleString("en-KE");
   if (product.price_to) {
     const to = parseFloat(product.price_to).toLocaleString("en-KE");
-    return `KSh ${from} – ${to}`;
+    return `KES ${from} – ${to}`;
   }
-  return `KSh ${from}`;
+  return `KES ${from}`;
 };
 
 export const getPrimaryImage = (product: Product): string => {
@@ -269,7 +269,7 @@ export const getPrimaryImage = (product: Product): string => {
     primary?.image_url ||
     product.images?.[0]?.image_url ||
     product.image_url ||
-    ""
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
   );
 };
 
@@ -294,7 +294,7 @@ export const generateOrderMessage = (
   variation?: QuoteVariationDetails
 ): string => {
   const price = variation?.price !== undefined
-    ? `KSh ${Number(variation.price).toLocaleString("en-KE")}${variation.unit ? ` per ${variation.unit}` : ""}`
+    ? `KES ${Number(variation.price).toLocaleString("en-KE")}${variation.unit ? ` per ${variation.unit}` : ""}`
     : "Please advise";
   const specificationLines = Object.entries(variation?.specifications || {})
     .filter(([key, value]) => key && value)

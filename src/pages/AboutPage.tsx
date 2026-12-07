@@ -1,61 +1,314 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "../components/seo/SEOHead";
-import { MessageCircle, Phone, Package, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  CheckCircle,
+  Clock,
+  Home,
+  MessageCircle,
+  Package,
+  Phone,
+  Shield,
+  Star,
+  Truck,
+  Users,
+  Wrench,
+} from "lucide-react";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
-const PHONE = "+254 788 873 611";
+const PHONE = "0788873611";
 
-const AboutPage: React.FC = () => (
-  <>
+const AboutPage: React.FC = () => {
+  const services = [
+    {
+      icon: <Package size={24} />,
+      title: "Roofing Material Supply",
+      desc: "Comprehensive supply of all roofing materials including box profile sheets, corrugated mabati, tile profiles, gutters, ridge caps, flashings and roofing accessories.",
+    },
+    {
+      icon: <Home size={24} />,
+      title: "Residential Roofing Solutions",
+      desc: "Premium roofing solutions tailored for homes — from simple bungalows to multi-storey residential buildings. We help you choose the right product for your home.",
+    },
+    {
+      icon: <Building2 size={24} />,
+      title: "Commercial Roofing Solutions",
+      desc: "Heavy-duty roofing materials for warehouses, factories, shopping centres and large commercial developments. Bulk pricing available for contractors.",
+    },
+    {
+      icon: <Wrench size={24} />,
+      title: "Custom Roofing Advice",
+      desc: "Bespoke roofing solutions for unique architectural designs. Our experts will advise on the best product, gauge and color combination for your project.",
+    },
+    {
+      icon: <Truck size={24} />,
+      title: "Delivery Services",
+      desc: "Reliable delivery to your construction site anywhere in Kenya. We handle the logistics so you can focus on building. Delivery to all 47 counties.",
+    },
+    {
+      icon: <Users size={24} />,
+      title: "Roofing Consultation",
+      desc: "Free expert advice on product selection, gauge recommendations, color choices and quantity estimation. Available via phone, WhatsApp or in-person.",
+    },
+  ];
+
+  const values = [
+    { icon: <Shield size={20} />, title: "Quality First", desc: "We never compromise on the quality of our products. Every sheet we sell meets international standards." },
+    { icon: <Star size={20} />, title: "Customer Focus", desc: "Our customers are at the heart of everything we do. We go above and beyond to ensure satisfaction." },
+    { icon: <CheckCircle size={20} />, title: "Integrity", desc: "We operate with complete transparency and honesty in all our business dealings." },
+    { icon: <Award size={20} />, title: "Excellence", desc: "We continuously strive to improve our products, services and customer experience." },
+  ];
+
+  const stats = [
+    { value: "Local", label: "Independent Business" },
+    { value: "Multiple", label: "Product Categories" },
+    { value: "Quote", label: "Before Ordering" },
+    { value: "Kenya", label: "Delivery Areas Confirmed" },
+  ];
+
+  return (
+    <>
     <SEOHead
-      title="About Roof Solutions — Kenya Roofing Supplier"
-      description="Learn about Roof Solutions, an independent Kenyan roofing-material supplier with a Nairobi office and delivery across Kenya."
+      title="About Roof Solutions — Independent Roofing Materials Supplier"
+      description="Learn about Roof Solutions, an independent Kenyan supplier of roofing materials and accessories for residential and commercial projects."
       canonicalUrl="/about"
     />
-    <main className="min-h-screen bg-white text-[#0a1628]">
-      <section className="bg-gradient-to-br from-[#050d1a] via-[#152b55] to-[#0f2040] px-4 py-20 text-white md:py-28">
-        <div className="mx-auto max-w-5xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#f0c94a]">About us</p>
-          <h1 className="mb-6 text-4xl font-black md:text-6xl">Roof Solutions</h1>
-          <p className="max-w-3xl text-lg leading-relaxed text-[#dde3f0]">
-            Roof Solutions is an independent supplier of roofing materials and accessories in Kenya. The business has a Nairobi office and states that it delivers across Kenya. This page describes the supplier and its public catalogue.
-          </p>
+    <div className="min-h-screen bg-white">
+      {/* Hero */}
+      <section className="relative bg-[#0a1628] overflow-hidden">
+        <div className="absolute inset-0 opacity-15">
+          <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80"
+            alt=""
+            className="w-full h-full object-cover"
+          />
         </div>
-      </section>
-
-      <section className="mx-auto grid max-w-5xl gap-10 px-4 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-20">
-        <div>
-          <h2 className="mb-4 text-2xl font-black md:text-3xl">Browse the current catalogue</h2>
-          <p className="mb-4 leading-relaxed text-[#3d4663]">
-            The shop lists the products currently available through the catalogue, with Kenyan-shilling prices where provided. Product names, price ranges, options and units come from the published catalogue. Specifications that are not listed are not assumed here.
-          </p>
-          <p className="mb-4 leading-relaxed text-[#3d4663]">
-            Prices and availability can change. Before placing an order, contact Roof Solutions with the product name, quantity and delivery location so the current details can be confirmed. Delivery across Kenya is stated by the business; the specific arrangement for an order should be checked directly.
-          </p>
-          <p className="leading-relaxed text-[#3d4663]">
-            The public quote process uses WhatsApp. The website prepares an enquiry for handoff, but cannot determine whether a customer completes and sends that message in WhatsApp. No new customer enquiry database is created by this page.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/shop" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2952a3] px-5 py-3 font-bold text-white hover:bg-[#1e3d7a]">
-              <Package size={18} /> View the shop
-            </Link>
-            <Link to="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#b8c7e6] px-5 py-3 font-bold text-[#152b55] hover:bg-[#f8fafc]">
-              Contact us
-            </Link>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628] via-[#0a1628]/90 to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4a017]/20 border border-[#d4a017]/40 text-[#f0c94a] text-xs font-bold uppercase tracking-widest mb-6">
+              About Us
+            </div>
+            <h1 className="text-5xl md:text-6xl font-black text-white leading-tight mb-6">
+              Roof Solutions
+            </h1>
+            <p className="text-xl text-[#b8c1d9] leading-relaxed">
+              Roof Solutions is an independent supplier of roofing materials and accessories for homeowners, contractors and developers across Kenya. Product availability and delivery are confirmed for each order.
+            </p>
           </div>
         </div>
-
-        <aside className="rounded-2xl border border-[#dde3f0] bg-[#f8fafc] p-6">
-          <div role="img" aria-label="Roof Solutions image slot; no approved local business photo is available" className="mb-6 aspect-[4/3] rounded-xl bg-gradient-to-br from-[#0f2040] via-[#152b55] to-[#050d1a]" />
-          <h2 className="mb-4 text-xl font-black">Contact Roof Solutions</h2>
-          <p className="mb-4 flex items-center gap-2 text-sm text-[#3d4663]"><MapPin size={17} className="text-[#2952a3]" /> Nairobi office; delivery across Kenya</p>
-          <a className="mb-3 flex min-h-11 items-center gap-2 text-sm font-semibold text-[#2952a3]" href="tel:+254788873611"><Phone size={17} /> {PHONE}</a>
-          <a className="flex min-h-11 items-center gap-2 text-sm font-semibold text-[#188443]" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Roof Solutions, I would like to ask about your roofing products.")}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Ask by WhatsApp</a>
-        </aside>
       </section>
-    </main>
-  </>
-);
+
+      {/* Stats */}
+      <section className="bg-white border-b border-[#dde3f0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#dde3f0]">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center py-10 px-6">
+                <div className="text-4xl font-black text-[#2952a3] mb-1">{stat.value}</div>
+                <div className="text-sm text-[#6b7a9e] font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Company Story */}
+      <section className="py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2952a3]/10 text-[#2952a3] text-xs font-bold uppercase tracking-widest mb-6">
+                Our Story
+              </div>
+                <h2 className="text-4xl md:text-5xl font-black text-[#0a1628] leading-tight mb-6">
+                Practical Roofing Support for Your Next Project
+              </h2>
+              <div className="space-y-4 text-[#3d4663] leading-relaxed">
+                <p>
+                  Roof Solutions was founded with a single mission: to provide Kenyan homeowners, contractors and developers with access to the highest quality roofing materials at competitive prices.
+                </p>
+                <p>
+                  We focus on clear product information, responsive customer service, and practical delivery coordination. Customers receive availability, specifications, pricing, and delivery details before an order is accepted.
+                </p>
+                <p>
+                  Today, we offer a comprehensive range of roofing products including box profile sheets, corrugated mabati, tile profiles, stone-coated sheets, gutters, ridge caps, flashings and all roofing accessories — everything you need to complete your roofing project under one roof.
+                </p>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-[#2952a3]/5 rounded-[2rem] rotate-2" />
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+                <img
+                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+                  alt="Roof Solutions"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Floating badge */}
+              <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl p-5 shadow-xl border border-[#dde3f0]">
+                <div className="text-3xl font-black text-[#2952a3]">Roof</div>
+                <div className="text-sm text-[#6b7a9e] font-medium">Solutions that fit your project</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Values */}
+      <section className="py-28 bg-[#f8fafc]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Mission */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2952a3]/10 text-[#2952a3] text-xs font-bold uppercase tracking-widest mb-6">
+                Our Mission
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-[#0a1628] leading-tight mb-6">
+                Delivering Quality Roofing Solutions to Every Kenyan
+              </h2>
+              <p className="text-[#3d4663] text-lg leading-relaxed mb-8">
+                Our mission is to make premium roofing materials accessible and affordable to every Kenyan — from the homeowner building their first house to the developer constructing a commercial complex. We achieve this by maintaining the highest quality standards while offering competitive pricing and exceptional customer service.
+              </p>
+              <div className="space-y-3">
+                {[
+                  "Provide the highest quality roofing materials",
+                  "Offer competitive pricing with bulk discounts",
+                  "Deliver exceptional customer service",
+                  "Support Kenya's construction industry growth",
+                  "Make roofing accessible to all income levels",
+                ].map((point) => (
+                  <div key={point} className="flex items-start gap-3">
+                    <CheckCircle size={18} className="text-[#2952a3] mt-0.5 shrink-0" />
+                    <span className="text-[#3d4663]">{point}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Values */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4a017]/20 text-[#d4a017] text-xs font-bold uppercase tracking-widest mb-6">
+                Our Values
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-[#0a1628] leading-tight mb-8">
+                What We Stand For
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {values.map((value) => (
+                  <div key={value.title} className="p-6 bg-white rounded-2xl border border-[#dde3f0] hover:shadow-md transition-shadow">
+                    <div className="w-10 h-10 rounded-xl bg-[#2952a3]/10 flex items-center justify-center text-[#2952a3] mb-4">
+                      {value.icon}
+                    </div>
+                    <h3 className="font-bold text-[#0a1628] mb-2">{value.title}</h3>
+                    <p className="text-[#6b7a9e] text-sm leading-relaxed">{value.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2952a3]/10 text-[#2952a3] text-xs font-bold uppercase tracking-widest mb-4">
+              What We Do
+            </div>
+            <h2 className="text-4xl md:text-5xl font-black text-[#0a1628] leading-tight">
+              Our Services
+            </h2>
+            <p className="text-[#6b7a9e] mt-3 text-lg max-w-2xl mx-auto">
+              We offer a comprehensive range of services to support your roofing project from start to finish.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service) => (
+              <div key={service.title} className="group p-8 rounded-3xl border border-[#dde3f0] hover:border-[#2952a3]/30 hover:shadow-xl hover:shadow-[#2952a3]/5 transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-[#2952a3]/10 flex items-center justify-center text-[#2952a3] mb-6 group-hover:bg-[#2952a3] group-hover:text-white transition-colors">
+                  {service.icon}
+                </div>
+                <h3 className="text-xl font-bold text-[#0a1628] mb-3">{service.title}</h3>
+                <p className="text-[#6b7a9e] leading-relaxed">{service.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team / Why Us */}
+      <section className="py-28 bg-[#0a1628] relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px" }} />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4a017]/20 border border-[#d4a017]/40 text-[#f0c94a] text-xs font-bold uppercase tracking-widest mb-6">
+            Why Choose Us
+          </div>
+          <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-6 max-w-3xl mx-auto">
+            The Roof Solutions Difference
+          </h2>
+          <p className="text-[#8e9bbf] text-lg leading-relaxed mb-16 max-w-2xl mx-auto">
+            When you choose Roof Solutions, you're not just buying roofing materials — you're partnering with a company that genuinely cares about the success of your project.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: <Shield size={28} />, title: "Clear Specifications", desc: "We confirm product specifications, availability, and pricing before accepting an order." },
+              { icon: <Clock size={28} />, title: "Fast Delivery", desc: "We deliver to your site quickly. Same-day delivery available in Nairobi and surrounding areas." },
+              { icon: <MessageCircle size={28} />, title: "WhatsApp Support", desc: "Get instant quotes, product photos and order updates directly on WhatsApp 24/7." },
+              { icon: <Award size={28} />, title: "Best Prices", desc: "Competitive pricing on all products with special bulk discounts for contractors and developers." },
+            ].map((item) => (
+              <div key={item.title} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors text-left">
+                <div className="w-14 h-14 rounded-2xl bg-[#2952a3]/30 flex items-center justify-center text-[#4d79ff] mb-6">
+                  {item.icon}
+                </div>
+                <h3 className="font-bold text-white mb-3 text-lg">{item.title}</h3>
+                <p className="text-[#6b7a9e] text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-[#2952a3] to-[#152b55] rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div>
+              <h3 className="text-3xl font-black text-white mb-2">Ready to Start Your Project?</h3>
+              <p className="text-[#b8c1d9] text-lg">Contact us today for a free quote and expert roofing advice.</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+              <a
+                href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to get a quote for my roofing project.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle size={18} />
+                WhatsApp Us
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#0a1628] font-bold rounded-xl hover:bg-[#f0f3f9] transition-colors whitespace-nowrap"
+              >
+                Contact Us
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    </>
+  );
+};
 
 export default AboutPage;

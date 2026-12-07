@@ -322,7 +322,7 @@ const AdminLanding: React.FC = () => {
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     className="w-full px-3 py-2 border border-[#dde3f0] rounded-lg text-sm focus:outline-none focus:border-[#2952a3]"
-                    placeholder="e.g. Box Profile Sheets"
+                    placeholder="e.g. Premium Box Profile"
                   />
                 </div>
                 <div className="col-span-2">
