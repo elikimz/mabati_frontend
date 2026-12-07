@@ -5,7 +5,7 @@ export const BUSINESS = {
   whatsappNumber: "254788873611",
   email: "sales@rollingmillsmabatifactory.site",
   address: "Eastern Bypass, Mombasa Road, Kenya",
-  siteUrl: "https://mabati-frontend.vercel.app",
+  siteUrl: "https://www.rollingmill.site",
 } as const;
 
 export const GOOGLE_ADS = {

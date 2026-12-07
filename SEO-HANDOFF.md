@@ -7,7 +7,7 @@
 - WhatsApp: the same number, `254788873611`
 - Email: sales@rollingmillsmabatifactory.site
 - Address: Eastern Bypass, Mombasa Road, Kenya
-- Site URL: https://mabati-frontend.vercel.app
+- Canonical site URL: https://www.rollingmill.site (the apex domain redirects to `www`)
 
 ## One list of missing information
 
@@ -24,4 +24,4 @@ The working branch is `phone-seo-improvements`. The rollback branch `archive-bef
 
 ## Verification still required on the live deployment
 
-Run `curl -sS https://mabati-frontend.vercel.app/`, `/products`, `/get-quote`, and `/contact` and confirm the expected visible body text, local phone number, canonical URL, and JSON-LD are present in the response. Check `/robots.txt`, `/sitemap.xml`, and an unknown URL for a real 404 status. Test at mobile width with browser DevTools and run Lighthouse after the preview is deployed. The repository build passes; a live Lighthouse score cannot be honestly reported until the preview/live deployment is available.
+Run `curl -sS https://www.rollingmill.site/`, `/products`, `/get-quote`, and `/contact` and confirm the expected visible body text, local phone number, canonical URL, and JSON-LD are present in the response. Check `/robots.txt`, `/sitemap.xml`, and an unknown URL for a real 404 status. Test at mobile width with browser DevTools and run Lighthouse after the preview is deployed. The repository build passes; a live Lighthouse score cannot be honestly reported until the preview/live deployment is available.

@@ -31,12 +31,12 @@ Use `/` for broad searches such as `mabati prices in Kenya` and `/products` for 
 
 ## Sitelinks
 
-- Browse Products — See mabati and roofing products with listed KSh prices. — `https://mabati-frontend.vercel.app/products`
-- Request a Quotation — Share product, measurements, quantity and location. — `https://mabati-frontend.vercel.app/get-quote`
-- Contact Us — Call or WhatsApp the team about your roofing enquiry. — `https://mabati-frontend.vercel.app/contact`
-- About Rolling Mills — Learn about the business and product catalogue. — `https://mabati-frontend.vercel.app/about`
-- Mabati Prices — Browse current listed prices in Kenyan shillings. — `https://mabati-frontend.vercel.app/products`
-- Roofing Materials — Explore roofing products and confirm specifications. — `https://mabati-frontend.vercel.app/products`
+- Browse Products — See mabati and roofing products with listed KSh prices. — `https://www.rollingmill.site/products`
+- Request a Quotation — Share product, measurements, quantity and location. — `https://www.rollingmill.site/get-quote`
+- Contact Us — Call or WhatsApp the team about your roofing enquiry. — `https://www.rollingmill.site/contact`
+- About Rolling Mills — Learn about the business and product catalogue. — `https://www.rollingmill.site/about`
+- Mabati Prices — Browse current listed prices in Kenyan shillings. — `https://www.rollingmill.site/products`
+- Roofing Materials — Explore roofing products and confirm specifications. — `https://www.rollingmill.site/products`
 
 ## Callouts
 
