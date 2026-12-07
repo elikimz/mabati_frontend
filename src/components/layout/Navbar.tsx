@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useAuthStore } from "../../stores/authStore";
+import { BUSINESS, phoneHref, whatsappHref } from "../../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
 const links = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
+  { label: "Get a quote", href: "/get-quote" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -23,7 +24,7 @@ export const Navbar: React.FC = () => {
     setIsOpen(false);
   };
 
-  const whatsappHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rolling Mills Mabati Factory, I would like to enquire about your products.")}`;
+  const whatsappLink = whatsappHref();
 
   return (
     <header className="relative z-40 bg-white text-stone-900 shadow-sm">
@@ -31,8 +32,8 @@ export const Navbar: React.FC = () => {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs sm:px-8">
           <span>Eastern Bypass · Mombasa Road, Kenya</span>
           <div className="flex items-center gap-5">
-            <a href="tel:+254788873611" className="inline-flex items-center gap-2 hover:text-[#e2bd6d]"><Phone size={13} /> +254 788 873611</a>
-            <a href={whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[#e2bd6d]"><MessageCircle size={13} /> WhatsApp</a>
+            <a href={phoneHref} className="inline-flex items-center gap-2 hover:text-[#e2bd6d]"><Phone size={13} /> {BUSINESS.phoneLocal}</a>
+            <a href={whatsappLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-[#e2bd6d]"><MessageCircle size={13} /> WhatsApp</a>
           </div>
         </div>
       </div>
@@ -65,7 +66,7 @@ export const Navbar: React.FC = () => {
               <Link to="/register" className="text-sm font-semibold text-stone-600 hover:text-stone-950">Register</Link>
             </>
           )}
-          <a href={whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md bg-[#176b68] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#115653]"><MessageCircle size={16} /> Enquire</a>
+          <Link to="/get-quote" className="inline-flex items-center gap-2 rounded-md bg-[#176b68] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#115653]">Request a quote</Link>
         </div>
 
         <button onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} className="rounded-md p-2 text-stone-800 hover:bg-stone-100 lg:hidden">
@@ -78,8 +79,8 @@ export const Navbar: React.FC = () => {
           {links.map((link) => <Link key={link.href} to={link.href} onClick={() => setIsOpen(false)} className={`block rounded-md px-3 py-3 text-sm font-semibold ${location.pathname === link.href ? "bg-[#176b68]/10 text-[#176b68]" : "text-stone-700 hover:bg-stone-50"}`}>{link.label}</Link>)}
         </nav>
         <div className="mt-3 grid gap-2 border-t border-stone-100 pt-4">
-          <a href={whatsappHref} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#176b68] px-4 py-3 font-bold text-white"><MessageCircle size={17} /> Enquire on WhatsApp</a>
-          <a href="tel:+254788873611" className="inline-flex items-center justify-center gap-2 rounded-md border border-stone-200 px-4 py-3 font-semibold text-stone-800"><Phone size={16} /> +254 788 873611</a>
+          <Link to="/get-quote" onClick={() => setIsOpen(false)} className="inline-flex items-center justify-center gap-2 rounded-md bg-[#176b68] px-4 py-3 font-bold text-white">Request a quotation</Link>
+          <a href={phoneHref} className="inline-flex items-center justify-center gap-2 rounded-md border border-stone-200 px-4 py-3 font-semibold text-stone-800"><Phone size={16} /> {BUSINESS.phoneLocal}</a>
           {isAuthenticated && user ? <div className="flex flex-wrap justify-center gap-4 py-2 text-sm font-semibold text-stone-700">
             {(user.role === "admin" || user.role === "staff") && <Link to="/admin">Admin</Link>}
             <Link to="/my-orders">My orders</Link>

@@ -1,8 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
+import { BUSINESS, phoneHref, whatsappHref } from "../../config";
 
 export const Footer: React.FC = () => (
   <footer className="bg-[#142624] text-white">
@@ -20,7 +19,9 @@ export const Footer: React.FC = () => (
         <ul className="mt-4 space-y-3 text-sm text-white/75">
           <li><Link className="hover:text-white" to="/products">Products</Link></li>
           <li><Link className="hover:text-white" to="/about">About Rolling Mills</Link></li>
-          <li><Link className="hover:text-white" to="/contact">Request a quotation</Link></li>
+          <li><Link className="hover:text-white" to="/get-quote">Request a quotation</Link></li>
+          <li><Link className="hover:text-white" to="/privacy-policy">Privacy Policy</Link></li>
+          <li><Link className="hover:text-white" to="/terms">Terms</Link></li>
         </ul>
       </div>
 
@@ -28,16 +29,16 @@ export const Footer: React.FC = () => (
         <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#e2bd6d]">Contact</h2>
         <ul className="mt-4 space-y-4 text-sm text-white/75">
           <li className="flex items-start gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-[#e2bd6d]" /><span>Eastern Bypass, Mombasa Road, Kenya</span></li>
-          <li className="flex items-center gap-3"><Phone size={16} className="shrink-0 text-[#e2bd6d]" /><a className="hover:text-white" href="tel:+254788873611">+254 788 873611</a></li>
-          <li className="flex items-center gap-3"><MessageCircle size={16} className="shrink-0 text-[#e2bd6d]" /><a className="hover:text-white" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">WhatsApp</a></li>
-          <li className="flex items-center gap-3"><Mail size={16} className="shrink-0 text-[#e2bd6d]" /><a className="break-all hover:text-white" href="mailto:sales@rollingmillsmabatifactory.site">sales@rollingmillsmabatifactory.site</a></li>
+          <li className="flex items-center gap-3"><Phone size={16} className="shrink-0 text-[#e2bd6d]" /><a className="hover:text-white" href={phoneHref}>{BUSINESS.phoneLocal}</a></li>
+          <li className="flex items-center gap-3"><MessageCircle size={16} className="shrink-0 text-[#e2bd6d]" /><a className="hover:text-white" href={whatsappHref("")} target="_blank" rel="noreferrer">WhatsApp · {BUSINESS.phoneLocal}</a></li>
+          <li className="flex items-center gap-3"><Mail size={16} className="shrink-0 text-[#e2bd6d]" /><a className="break-all hover:text-white" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
         </ul>
       </div>
 
       <div>
         <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#e2bd6d]">Before you order</h2>
         <p className="mt-4 text-sm leading-relaxed text-white/75">Prices are shown in KSh. Confirm current pricing and sheet lengths with our team. Delivery or collection arrangements depend on your location and order.</p>
-        <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rolling Mills Mabati Factory, I would like to request a quotation.")}`} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#d4a441] px-4 py-3 text-sm font-bold text-[#17201c] hover:bg-[#e2b95e]"><MessageCircle size={16} /> Ask for a quotation</a>
+        <a href={whatsappHref("Hello Rolling Mills Mabati Factory, I would like to request a quotation.")} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#d4a441] px-4 py-3 text-sm font-bold text-[#17201c] hover:bg-[#e2b95e]"><MessageCircle size={16} /> Ask for a quotation</a>
       </div>
     </div>
     <div className="border-t border-white/10">

@@ -12,6 +12,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { PublicLayout } from "./components/layout/PublicLayout";
 import AdminLayout from "./components/admin/AdminLayout";
 import { PageLoader } from "./components/ui";
+import { LegalPage, NotFoundPage, QuotePage, ThankYouPage } from "./pages/QuotePages";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ProductsPage = lazy(() => import("./pages/ProductsPage"));
@@ -76,6 +77,10 @@ const App: React.FC = () => {
               <Route path="/products/:id" element={<ProductDetailPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/get-quote" element={<QuotePage />} />
+              <Route path="/thank-you" element={<ThankYouPage />} />
+              <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
+              <Route path="/terms" element={<LegalPage kind="terms" />} />
             </Route>
 
             <Route element={<GuestOnly />}>
@@ -106,7 +111,7 @@ const App: React.FC = () => {
               </Route>
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
         </BrowserRouter>

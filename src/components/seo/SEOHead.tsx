@@ -3,6 +3,7 @@
  * Sets dynamic meta tags, Open Graph tags, canonical URL, and JSON-LD per page.
  */
 import { Helmet } from "react-helmet-async";
+import { BUSINESS } from "../../config";
 
 interface SEOHeadProps {
   title: string;
@@ -14,8 +15,7 @@ interface SEOHeadProps {
   noIndex?: boolean;
 }
 
-const BASE_URL = typeof window === "undefined" ? "" : window.location.origin;
-const DEFAULT_IMAGE = `${BASE_URL}/rollingmills-logo.svg`;
+const BASE_URL = BUSINESS.siteUrl;
 const SITE_NAME = "Rolling Mills Mabati Factory";
 
 export default function SEOHead({
@@ -27,7 +27,7 @@ export default function SEOHead({
   jsonLd,
   noIndex = false,
 }: SEOHeadProps) {
-  const fullTitle = `${title} | ${SITE_NAME}`;
+  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
   const canonical = canonicalUrl ? `${BASE_URL}${canonicalUrl}` : undefined;
 
   // Build JSON-LD strings for script tags
@@ -45,6 +45,8 @@ export default function SEOHead({
       <meta name="description" content={description} />
       <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
       {canonical && <link rel="canonical" href={canonical} />}
+      {canonical && <link rel="alternate" hrefLang="en-KE" href={canonical} />}
+      {canonical && <link rel="alternate" hrefLang="x-default" href={canonical} />}
 
       {/* Open Graph */}
       <meta property="og:type" content={ogType} />
@@ -52,14 +54,14 @@ export default function SEOHead({
       <meta property="og:description" content={description} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_KE" />
-      <meta property="og:image" content={ogImage || DEFAULT_IMAGE} />
+      <meta property="og:image" content={ogImage?.startsWith("http") ? ogImage : `${BASE_URL}${ogImage || "/rolling-mills-delivery.jpg"}`} />
       {canonical && <meta property="og:url" content={canonical} />}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage || DEFAULT_IMAGE} />
+      <meta name="twitter:image" content={ogImage?.startsWith("http") ? ogImage : `${BASE_URL}${ogImage || "/rolling-mills-delivery.jpg"}`} />
 
       {/* JSON-LD structured data — rendered as inline script children (Helmet supports children for script) */}
       {jsonLdStrings.map((ld, i) => (

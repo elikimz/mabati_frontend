@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="en-KE">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#173f3c" />
-    <meta name="description" content="Browse mabati and roofing products from Rolling Mills Mabati Factory in Kenya. Contact the team to confirm current pricing, sheet lengths and order arrangements." />
+    <meta name="description" content="Browse mabati and roofing products from Rolling Mills Mabati Factory in Kenya. Confirm current KSh prices, sheet lengths and delivery options." />
     <meta name="author" content="Rolling Mills Mabati Factory" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Rolling Mills Mabati Factory | Kenya" />
-    <meta property="og:description" content="Browse mabati and roofing products. Contact us to confirm pricing, sheet lengths and delivery or collection arrangements." />
+    <meta property="og:title" content="Mabati & Roofing Sheets in Kenya | Rolling Mills" />
+    <meta property="og:description" content="Browse mabati and roofing products in Kenya. Confirm current KSh prices, sheet lengths and delivery options." />
+    <meta property="og:url" content="https://mabati-frontend.vercel.app/" />
+    <meta property="og:site_name" content="Rolling Mills Mabati Factory" />
+    <meta property="og:image" content="https://mabati-frontend.vercel.app/rolling-mills-delivery.jpg" />
     <meta property="og:locale" content="en_KE" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://mabati-frontend.vercel.app/" />
+    <link rel="alternate" hreflang="en-KE" href="https://mabati-frontend.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://mabati-frontend.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mabati & Roofing Sheets in Kenya | Rolling Mills" />
+    <meta name="twitter:description" content="Browse mabati and roofing products in Kenya. Confirm current KSh prices and sheet lengths." />
+    <meta name="twitter:image" content="https://mabati-frontend.vercel.app/rolling-mills-delivery.jpg" />
     <link rel="icon" type="image/svg+xml" href="/rollingmills-logo.svg" />
     <link rel="apple-touch-icon" href="/rollingmills-logo.svg" />
     <link rel="preconnect" href="https://mabati-tt8z.onrender.com" />
@@ -17,10 +28,13 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
+        "@type": "LocalBusiness",
         "name": "Rolling Mills Mabati Factory",
+        "url": "https://mabati-frontend.vercel.app/",
+        "logo": "https://mabati-frontend.vercel.app/rollingmills-logo.svg",
         "email": "sales@rollingmillsmabatifactory.site",
         "telephone": "+254788873611",
+        "addressCountry": "KE",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Eastern Bypass, Mombasa Road",
@@ -28,9 +42,24 @@
         }
       }
     </script>
+    <!-- Replace AW-XXXXXXXXXX with the Google Ads ID after deployment. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-XXXXXXXXXX');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <section aria-label="Rolling Mills Mabati Factory" style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:system-ui,sans-serif">
+        <h1>Mabati &amp; Roofing Sheets in Kenya</h1>
+        <p>Browse mabati, iron sheets and roofing products from Rolling Mills Mabati Factory. Confirm current KSh prices, sheet lengths, quantity and delivery or collection arrangements with our team.</p>
+        <p><a href="tel:+254788873611">Call 0788 873 611</a> or <a href="/get-quote">request a quotation</a>.</p>
+        <nav aria-label="Primary links"><a href="/products">Browse products</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></nav>
+      </section>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
