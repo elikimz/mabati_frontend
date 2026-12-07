@@ -131,24 +131,24 @@ export default function ProductsPage() {
   return (
     <>
     <SEOHead
-      title="Roofing Materials Catalog — Box Profile, Corrugated, Tile & Stone Coated"
-      description="Browse our full catalog of premium roofing materials. Box profile, corrugated, tile profile, and stone-coated mabati sheets in all gauges and colors. Get a free quote from Roof Solutions."
+      title="Mabati & Roofing Products | Rolling Mills Mabati Factory"
+      description="Browse mabati and roofing products from Rolling Mills Mabati Factory. Confirm current prices, sheet lengths, and delivery or collection details with our team."
       canonicalUrl="/products"
     />
-    <div className={cn(theme === "dark" ? "bg-[#050d1a]" : "bg-white")}>
+    <div className={cn(theme === "dark" ? "bg-[#142624]" : "bg-white")}>
       {/* Hero Section */}
       <section className={cn(
         "relative py-20 border-b",
         theme === "dark"
-          ? "bg-gradient-to-r from-[#0a1628] via-[#152b55] to-[#2952a3] border-white/5"
-          : "bg-gradient-to-r from-[#2952a3] via-[#1e3d7a] to-[#152b55]"
+          ? "bg-gradient-to-r from-[#173f3c] via-[#1d514e] to-[#176b68] border-white/5"
+          : "bg-gradient-to-r from-[#176b68] via-[#115653] to-[#1d514e]"
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4">
             Our Products
           </h1>
           <p className="text-xl text-white/90 max-w-2xl mx-auto">
-            Premium roofing materials for every project and budget
+            Browse products and confirm your order details
           </p>
         </div>
       </section>
@@ -163,20 +163,20 @@ export default function ProductsPage() {
             <div className={cn(
               "rounded-2xl p-6 sticky top-24 space-y-6",
               theme === "dark"
-                ? "bg-[#0a1628] border border-white/10"
-                : "bg-[#f8fafc] border border-[#dde3f0]"
+                ? "bg-[#173f3c] border border-white/10"
+                : "bg-[#faf9f6] border border-[#e5e5e1]"
             )}>
               {/* Close button for mobile */}
               <button
                 onClick={() => setMobileFilterOpen(false)}
                 className="lg:hidden absolute top-4 right-4"
               >
-                <X size={20} className={theme === "dark" ? "text-white" : "text-[#0a1628]"} />
+                <X size={20} className={theme === "dark" ? "text-white" : "text-[#173f3c]"} />
               </button>
 
               <h3 className={cn(
                 "text-lg font-bold",
-                theme === "dark" ? "text-white" : "text-[#0a1628]"
+                theme === "dark" ? "text-white" : "text-[#173f3c]"
               )}>
                 Filters
               </h3>
@@ -185,7 +185,7 @@ export default function ProductsPage() {
               <div>
                 <label className={cn(
                   "text-sm font-semibold mb-2 block",
-                  theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                  theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                 )}>
                   Search Products
                 </label>
@@ -195,7 +195,7 @@ export default function ProductsPage() {
                 )}>
                   <Search size={16} className={cn(
                     "absolute left-3 top-1/2 -translate-y-1/2",
-                    theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]"
+                    theme === "dark" ? "text-[#6b7470]" : "text-[#6b7470]"
                   )} />
                   <input
                     type="text"
@@ -207,8 +207,8 @@ export default function ProductsPage() {
                     className={cn(
                       "w-full pl-10 pr-4 py-2 rounded-lg text-sm border transition-colors",
                       theme === "dark"
-                        ? "bg-white/10 border-white/10 text-white placeholder-[#6b7a9e] focus:border-white/20 focus:outline-none"
-                        : "bg-white border-[#dde3f0] text-[#0a1628] placeholder-[#6b7a9e] focus:border-[#2952a3] focus:outline-none"
+                        ? "bg-white/10 border-white/10 text-white placeholder-[#6b7470] focus:border-white/20 focus:outline-none"
+                        : "bg-white border-[#e5e5e1] text-[#173f3c] placeholder-[#6b7470] focus:border-[#176b68] focus:outline-none"
                     )}
                   />
                 </div>
@@ -218,7 +218,7 @@ export default function ProductsPage() {
               <div>
                 <label className={cn(
                   "text-sm font-semibold mb-2 block",
-                  theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                  theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                 )}>
                   Category
                 </label>
@@ -234,7 +234,7 @@ export default function ProductsPage() {
                     "w-full px-4 py-2 rounded-lg text-sm border transition-colors",
                     theme === "dark"
                       ? "bg-white/10 border-white/10 text-white focus:border-white/20 focus:outline-none"
-                      : "bg-white border-[#dde3f0] text-[#0a1628] focus:border-[#2952a3] focus:outline-none"
+                      : "bg-white border-[#e5e5e1] text-[#173f3c] focus:border-[#176b68] focus:outline-none"
                   )}
                 >
                   <option value="">All Categories</option>
@@ -251,7 +251,7 @@ export default function ProductsPage() {
                 <div>
                   <label className={cn(
                     "text-sm font-semibold mb-2 block",
-                    theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                    theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                   )}>
                     Gauge
                   </label>
@@ -267,7 +267,7 @@ export default function ProductsPage() {
                       "w-full px-4 py-2 rounded-lg text-sm border transition-colors",
                       theme === "dark"
                         ? "bg-white/10 border-white/10 text-white focus:border-white/20 focus:outline-none"
-                        : "bg-white border-[#dde3f0] text-[#0a1628] focus:border-[#2952a3] focus:outline-none"
+                        : "bg-white border-[#e5e5e1] text-[#173f3c] focus:border-[#176b68] focus:outline-none"
                     )}
                   >
                     <option value="">All Gauges</option>
@@ -285,7 +285,7 @@ export default function ProductsPage() {
                 <div>
                   <label className={cn(
                     "text-sm font-semibold mb-2 block",
-                    theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                    theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                   )}>
                     Color
                   </label>
@@ -301,7 +301,7 @@ export default function ProductsPage() {
                       "w-full px-4 py-2 rounded-lg text-sm border transition-colors",
                       theme === "dark"
                         ? "bg-white/10 border-white/10 text-white focus:border-white/20 focus:outline-none"
-                        : "bg-white border-[#dde3f0] text-[#0a1628] focus:border-[#2952a3] focus:outline-none"
+                        : "bg-white border-[#e5e5e1] text-[#173f3c] focus:border-[#176b68] focus:outline-none"
                     )}
                   >
                     <option value="">All Colors</option>
@@ -318,7 +318,7 @@ export default function ProductsPage() {
               <div>
                 <label className={cn(
                   "text-sm font-semibold mb-3 block",
-                  theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                  theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                 )}>
                   Availability
                 </label>
@@ -340,7 +340,7 @@ export default function ProductsPage() {
                       />
                       <span className={cn(
                         "text-sm",
-                        theme === "dark" ? "text-[#b8c1d9]" : "text-[#6b7a9e]"
+                        theme === "dark" ? "text-[#c9ccc8]" : "text-[#6b7470]"
                       )}>
                         {option.label}
                       </span>
@@ -370,7 +370,7 @@ export default function ProductsPage() {
                     "w-full py-2 rounded-lg text-sm font-semibold transition-colors",
                     theme === "dark"
                       ? "bg-white/10 text-white hover:bg-white/20"
-                      : "bg-[#f0f3f9] text-[#0a1628] hover:bg-[#e2e8f0]"
+                      : "bg-[#f5f4f0] text-[#173f3c] hover:bg-[#e2e8f0]"
                   )}
                 >
                   Clear Filters
@@ -386,13 +386,13 @@ export default function ProductsPage() {
               <div>
                 <h2 className={cn(
                   "text-2xl font-bold",
-                  theme === "dark" ? "text-white" : "text-[#0a1628]"
+                  theme === "dark" ? "text-white" : "text-[#173f3c]"
                 )}>
                   {filteredProducts.length} Products
                 </h2>
                 <p className={cn(
                   "text-sm",
-                  theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]"
+                  theme === "dark" ? "text-[#6b7470]" : "text-[#6b7470]"
                 )}>
                   {filteredProducts.length === products.length
                     ? "Showing all products"
@@ -404,7 +404,7 @@ export default function ProductsPage() {
                 {/* View Mode Toggle */}
                 <div className={cn(
                   "flex items-center gap-2 p-1 rounded-lg",
-                  theme === "dark" ? "bg-white/10" : "bg-[#f0f3f9]"
+                  theme === "dark" ? "bg-white/10" : "bg-[#f5f4f0]"
                 )}>
                   <button
                     onClick={() => setViewMode("grid")}
@@ -413,10 +413,10 @@ export default function ProductsPage() {
                       viewMode === "grid"
                         ? theme === "dark"
                           ? "bg-white/20 text-white"
-                          : "bg-white text-[#0a1628]"
+                          : "bg-white text-[#173f3c]"
                         : theme === "dark"
-                          ? "text-[#6b7a9e]"
-                          : "text-[#6b7a9e]"
+                          ? "text-[#6b7470]"
+                          : "text-[#6b7470]"
                     )}
                   >
                     <Grid3x3 size={18} />
@@ -428,10 +428,10 @@ export default function ProductsPage() {
                       viewMode === "list"
                         ? theme === "dark"
                           ? "bg-white/20 text-white"
-                          : "bg-white text-[#0a1628]"
+                          : "bg-white text-[#173f3c]"
                         : theme === "dark"
-                          ? "text-[#6b7a9e]"
-                          : "text-[#6b7a9e]"
+                          ? "text-[#6b7470]"
+                          : "text-[#6b7470]"
                     )}
                   >
                     <List size={18} />
@@ -445,7 +445,7 @@ export default function ProductsPage() {
                     "lg:hidden flex items-center gap-2 px-4 py-2 rounded-lg transition-colors",
                     theme === "dark"
                       ? "bg-white/10 text-white hover:bg-white/20"
-                      : "bg-[#f0f3f9] text-[#0a1628] hover:bg-[#e2e8f0]"
+                      : "bg-[#f5f4f0] text-[#173f3c] hover:bg-[#e2e8f0]"
                   )}
                 >
                   <Filter size={18} />
@@ -460,18 +460,18 @@ export default function ProductsPage() {
                 "text-center py-20 rounded-2xl border-2 border-dashed",
                 theme === "dark"
                   ? "bg-white/5 border-white/10"
-                  : "bg-[#f8fafc] border-[#dde3f0]"
+                  : "bg-[#faf9f6] border-[#e5e5e1]"
               )}>
                 <div className="text-4xl mb-4">🔍</div>
                 <h3 className={cn(
                   "text-xl font-bold mb-2",
-                  theme === "dark" ? "text-white" : "text-[#0a1628]"
+                  theme === "dark" ? "text-white" : "text-[#173f3c]"
                 )}>
                   No Products Found
                 </h3>
                 <p className={cn(
                   "mb-6",
-                  theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]"
+                  theme === "dark" ? "text-[#6b7470]" : "text-[#6b7470]"
                 )}>
                   Try adjusting your filters or search terms
                 </p>
@@ -489,8 +489,8 @@ export default function ProductsPage() {
                   className={cn(
                     "px-6 py-2 rounded-lg font-semibold transition-colors",
                     theme === "dark"
-                      ? "bg-[#2952a3] text-white hover:bg-[#1e3d7a]"
-                      : "bg-[#2952a3] text-white hover:bg-[#1e3d7a]"
+                      ? "bg-[#176b68] text-white hover:bg-[#115653]"
+                      : "bg-[#176b68] text-white hover:bg-[#115653]"
                   )}
                 >
                   Clear All Filters
@@ -505,12 +505,12 @@ export default function ProductsPage() {
                     className={cn(
                       "group relative overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-2xl",
                       theme === "dark"
-                        ? "bg-[#152b55] hover:bg-[#1e3a6e]"
+                        ? "bg-[#1d514e] hover:bg-[#1e3a6e]"
                         : "bg-white hover:shadow-xl"
                     )}
                   >
                     {/* Product Image */}
-                    <div className="relative h-64 overflow-hidden bg-gradient-to-br from-[#2952a3] to-[#152b55]">
+                    <div className="relative h-64 overflow-hidden bg-gradient-to-br from-[#176b68] to-[#1d514e]">
                       {product.images && product.images.length > 0 ? (
                         <img
                           src={getImageSrc(product.images[0])}
@@ -530,11 +530,11 @@ export default function ProductsPage() {
                     {/* Content */}
                     <div className={cn(
                       "p-6",
-                      theme === "dark" ? "bg-[#152b55]" : "bg-white"
+                      theme === "dark" ? "bg-[#1d514e]" : "bg-white"
                     )}>
                       <h3 className={cn(
                         "font-bold text-lg mb-2 line-clamp-2",
-                        theme === "dark" ? "text-white" : "text-[#0a1628]"
+                        theme === "dark" ? "text-white" : "text-[#173f3c]"
                       )}>
                         {product.name}
                       </h3>
@@ -543,16 +543,16 @@ export default function ProductsPage() {
                         {productGauges(product).slice(0, 2).map((gauge) => (
                           <span key={gauge} className={cn(
                             "text-xs font-semibold px-3 py-1 rounded-full",
-                            theme === "dark" ? "bg-white/10 text-[#4d79ff]" : "bg-[#2952a3]/10 text-[#2952a3]"
+                            theme === "dark" ? "bg-white/10 text-[#176b68]" : "bg-[#176b68]/10 text-[#176b68]"
                           )}>
                             {gauge}
                           </span>
                         ))}
-                        {productGauges(product).length > 2 && <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#f0f3f9] text-[#6b7a9e]">+{productGauges(product).length - 2} gauges</span>}
+                        {productGauges(product).length > 2 && <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#f5f4f0] text-[#6b7470]">+{productGauges(product).length - 2} gauges</span>}
                         {productColors(product).slice(0, 1).map((color) => (
                           <span key={color} className={cn(
                             "text-xs font-semibold px-3 py-1 rounded-full",
-                            theme === "dark" ? "bg-white/10 text-[#f0c94a]" : "bg-[#d4a017]/10 text-[#d4a017]"
+                            theme === "dark" ? "bg-white/10 text-[#e2bd6d]" : "bg-[#d4a441]/10 text-[#d4a441]"
                           )}>
                             {color}
                           </span>
@@ -564,12 +564,12 @@ export default function ProductsPage() {
                           {product.price_from && (
                             <div className={cn(
                               "text-sm font-semibold",
-                              theme === "dark" ? "text-[#8e9bbf]" : "text-[#6b7a9e]"
+                              theme === "dark" ? "text-[#7f8782]" : "text-[#6b7470]"
                             )}>
-                              {product.variations?.length ? "From " : ""}KES {Number(product.price_from).toLocaleString()}{productUnit(product) ? ` / ${productUnit(product)}` : ""}
+                              {product.variations?.length ? "From " : ""}KSh {Number(product.price_from).toLocaleString()}{productUnit(product) ? ` / ${productUnit(product)}` : ""}
                             </div>
                           )}
-                          {product.variations?.length ? <div className="text-xs text-[#2952a3] font-semibold mt-1">{product.variations.length} priced option{product.variations.length === 1 ? "" : "s"}</div> : null}
+                          {product.variations?.length ? <div className="text-xs text-[#176b68] font-semibold mt-1">{product.variations.length} priced option{product.variations.length === 1 ? "" : "s"}</div> : null}
                           {product.stock_quantity > 0 ? (
                             <div className="text-xs text-[#10b981] font-semibold mt-1">
                               In Stock
@@ -582,7 +582,7 @@ export default function ProductsPage() {
                         </div>
                         <ArrowRight size={18} className={cn(
                           "transition-transform group-hover:translate-x-1",
-                          theme === "dark" ? "text-[#4d79ff]" : "text-[#2952a3]"
+                          theme === "dark" ? "text-[#176b68]" : "text-[#176b68]"
                         )} />
                       </div>
                     </div>
@@ -598,12 +598,12 @@ export default function ProductsPage() {
                     className={cn(
                       "group flex gap-6 p-6 rounded-2xl transition-all duration-300 hover:shadow-xl",
                       theme === "dark"
-                        ? "bg-[#0a1628] border border-white/10 hover:border-white/20"
-                        : "bg-[#f8fafc] border border-[#dde3f0]"
+                        ? "bg-[#173f3c] border border-white/10 hover:border-white/20"
+                        : "bg-[#faf9f6] border border-[#e5e5e1]"
                     )}
                   >
                     {/* Image */}
-                    <div className="w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-[#2952a3] to-[#152b55]">
+                    <div className="w-32 h-32 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-[#176b68] to-[#1d514e]">
                       {product.images && product.images.length > 0 ? (
                         <img
                           src={getImageSrc(product.images[0])}
@@ -622,13 +622,13 @@ export default function ProductsPage() {
                       <div>
                         <h3 className={cn(
                           "font-bold text-lg mb-2",
-                          theme === "dark" ? "text-white" : "text-[#0a1628]"
+                          theme === "dark" ? "text-white" : "text-[#173f3c]"
                         )}>
                           {product.name}
                         </h3>
                         <p className={cn(
                           "text-sm mb-3 line-clamp-2",
-                          theme === "dark" ? "text-[#6b7a9e]" : "text-[#6b7a9e]"
+                          theme === "dark" ? "text-[#6b7470]" : "text-[#6b7470]"
                         )}>
                           {product.description}
                         </p>
@@ -636,16 +636,16 @@ export default function ProductsPage() {
                           {productGauges(product).map((gauge) => (
                             <span key={gauge} className={cn(
                               "text-xs font-semibold px-3 py-1 rounded-full",
-                              theme === "dark" ? "bg-white/10 text-[#4d79ff]" : "bg-[#2952a3]/10 text-[#2952a3]"
+                              theme === "dark" ? "bg-white/10 text-[#176b68]" : "bg-[#176b68]/10 text-[#176b68]"
                             )}>{gauge}</span>
                           ))}
                           {productColors(product).slice(0, 2).map((color) => (
                             <span key={color} className={cn(
                               "text-xs font-semibold px-3 py-1 rounded-full",
-                              theme === "dark" ? "bg-white/10 text-[#f0c94a]" : "bg-[#d4a017]/10 text-[#d4a017]"
+                              theme === "dark" ? "bg-white/10 text-[#e2bd6d]" : "bg-[#d4a441]/10 text-[#d4a441]"
                             )}>{color}</span>
                           ))}
-                          {product.variations?.length ? <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#eef4ff] text-[#2952a3]">{product.variations.length} options</span> : null}
+                          {product.variations?.length ? <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#e8f1ef] text-[#176b68]">{product.variations.length} options</span> : null}
                         </div>
                       </div>
                     </div>
@@ -656,12 +656,12 @@ export default function ProductsPage() {
                         {product.price_from && (
                           <div className={cn(
                             "text-lg font-bold",
-                            theme === "dark" ? "text-white" : "text-[#0a1628]"
+                            theme === "dark" ? "text-white" : "text-[#173f3c]"
                           )}>
-                            {product.variations?.length ? "From " : ""}KES {Number(product.price_from).toLocaleString()}
+                            {product.variations?.length ? "From " : ""}KSh {Number(product.price_from).toLocaleString()}
                           </div>
                         )}
-                        {productUnit(product) && <div className={cn("text-xs mt-0.5", theme === "dark" ? "text-[#8e9bbf]" : "text-[#6b7a9e]")}>per {productUnit(product)}</div>}
+                        {productUnit(product) && <div className={cn("text-xs mt-0.5", theme === "dark" ? "text-[#7f8782]" : "text-[#6b7470]")}>per {productUnit(product)}</div>}
                         {product.stock_quantity > 0 ? (
                           <div className="text-xs text-[#10b981] font-semibold mt-1">
                             In Stock
@@ -674,7 +674,7 @@ export default function ProductsPage() {
                       </div>
                       <ArrowRight size={20} className={cn(
                         "transition-transform group-hover:translate-x-1",
-                        theme === "dark" ? "text-[#4d79ff]" : "text-[#2952a3]"
+                        theme === "dark" ? "text-[#176b68]" : "text-[#176b68]"
                       )} />
                     </div>
                   </Link>
@@ -689,8 +689,8 @@ export default function ProductsPage() {
       <section className={cn(
         "py-20 border-t mt-12",
         theme === "dark"
-          ? "bg-gradient-to-r from-[#0a1628] via-[#152b55] to-[#2952a3] border-white/5"
-          : "bg-gradient-to-r from-[#2952a3] via-[#1e3d7a] to-[#152b55]"
+          ? "bg-gradient-to-r from-[#173f3c] via-[#1d514e] to-[#176b68] border-white/5"
+          : "bg-gradient-to-r from-[#176b68] via-[#115653] to-[#1d514e]"
       )}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
@@ -700,7 +700,7 @@ export default function ProductsPage() {
             Contact our experts for custom solutions and bulk orders
           </p>
           <a
-            href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about custom roofing solutions.`}
+            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rolling Mills Mabati Factory, I would like to enquire about your products.")}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold rounded-2xl hover:bg-[#1ebe5d] transition-colors shadow-xl shadow-[#25D366]/30 text-lg"

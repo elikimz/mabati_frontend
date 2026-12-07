@@ -14,9 +14,9 @@ interface SEOHeadProps {
   noIndex?: boolean;
 }
 
-const BASE_URL = "https://rollingmills.online";
-const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
-const SITE_NAME = "Roof Solutions";
+const BASE_URL = typeof window === "undefined" ? "" : window.location.origin;
+const DEFAULT_IMAGE = `${BASE_URL}/rollingmills-logo.svg`;
+const SITE_NAME = "Rolling Mills Mabati Factory";
 
 export default function SEOHead({
   title,

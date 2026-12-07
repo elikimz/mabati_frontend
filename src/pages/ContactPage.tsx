@@ -1,353 +1,109 @@
 import React, { useState } from "react";
+import { CheckCircle, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import SEOHead from "../components/seo/SEOHead";
-import {
-  Clock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Send,
-  CheckCircle,
-} from "lucide-react";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
-const PHONE = "0788873611";
+const EMAIL = "sales@rollingmillsmabatifactory.site";
+const ADDRESS = "Eastern Bypass, Mombasa Road, Kenya";
 
 const ContactPage: React.FC = () => {
   const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [prepared, setPrepared] = useState(false);
 
-  const handleWhatsApp = (e: React.FormEvent) => {
-    e.preventDefault();
-    const msg = `Hello Roof Solutions!
-
-*Name:* ${form.name}
-*Phone:* ${form.phone}
-*Email:* ${form.email || "Not provided"}
-*Subject:* ${form.subject || "General Enquiry"}
-
-*Message:*
-${form.message}`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-    setSubmitted(true);
+  const handleWhatsApp = (event: React.FormEvent) => {
+    event.preventDefault();
+    const message = [
+      "Hello Rolling Mills Mabati Factory,",
+      "",
+      `Name: ${form.name}`,
+      `Phone: ${form.phone}`,
+      `Email: ${form.email || "Not provided"}`,
+      `Enquiry: ${form.subject || "Product / quotation enquiry"}`,
+      "",
+      form.message,
+    ].join("\n");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setPrepared(true);
   };
 
-  const workingHours = [
-    { day: "Monday – Friday", hours: "8:00 AM – 6:00 PM" },
-    { day: "Saturday", hours: "8:00 AM – 4:00 PM" },
-    { day: "Sunday", hours: "10:00 AM – 2:00 PM" },
-  ];
-
-  const contactMethods = [
-    {
-      icon: <Phone size={24} />,
-      title: "Call Us",
-      value: PHONE,
-      sub: "Mon–Sat, 8AM–6PM",
-      href: `tel:+254${PHONE.replace(/^0/, "")}`,
-      color: "bg-[#2952a3]",
-      bg: "bg-[#2952a3]/10",
-      text: "text-[#2952a3]",
-    },
-    {
-      icon: <MessageCircle size={24} />,
-      title: "WhatsApp",
-      value: "Order & Enquire",
-      sub: "Available 24/7",
-      href: `https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your products.`,
-      color: "bg-[#25D366]",
-      bg: "bg-[#25D366]/10",
-      text: "text-[#25D366]",
-    },
-    {
-      icon: <Mail size={24} />,
-      title: "Email",
-      value: "info@rollingmills.online",
-      sub: "Response within 24hrs",
-      href: "mailto:info@rollingmills.online",
-      color: "bg-[#d4a017]",
-      bg: "bg-[#d4a017]/10",
-      text: "text-[#d4a017]",
-    },
-    {
-      icon: <MapPin size={24} />,
-      title: "Location",
-      value: "Nairobi, Kenya",
-      sub: "Nationwide delivery",
-      href: "https://maps.google.com/?q=Nairobi,Kenya",
-      color: "bg-[#ef4444]",
-      bg: "bg-red-50",
-      text: "text-red-500",
-    },
-  ];
+  const inputClass = "w-full rounded-md border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-[#176b68] focus:ring-2 focus:ring-[#176b68]/15";
 
   return (
     <>
-    <SEOHead
-      title="Contact Roof Solutions — Get a Free Roofing Quote"
-      description="Contact Roof Solutions for a free quote on premium roofing materials. WhatsApp us, call us, or visit our offices in Nairobi. Fast delivery across all 47 counties in Kenya."
-      canonicalUrl="/contact"
-      jsonLd={{
-        "@type": "ContactPage",
-        "mainEntity": {
-          "@type": "RoofingContractor",
-          "name": "Roof Solutions",
-          "telephone": "+254788873611",
-          "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
-        },
-      }}
-    />
-    <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="bg-[#0a1628] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <img
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80"
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1628] via-[#0a1628]/90 to-transparent" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4a017]/20 border border-[#d4a017]/40 text-[#f0c94a] text-xs font-bold uppercase tracking-widest mb-6">
-            Contact Us
+      <SEOHead
+        title="Contact Rolling Mills Mabati Factory | Request a Quotation"
+        description="Contact Rolling Mills Mabati Factory in Kenya by phone, WhatsApp or email to ask about products, current prices, sheet lengths and order arrangements."
+        canonicalUrl="/contact"
+        jsonLd={{ "@type": "ContactPage", mainEntity: { "@type": "Organization", name: "Rolling Mills Mabati Factory", telephone: "+254788873611", email: EMAIL, address: { "@type": "PostalAddress", streetAddress: ADDRESS, addressCountry: "KE" } } }}
+      />
+      <div className="min-h-screen bg-[#faf9f6] text-stone-900">
+        <section className="bg-[#173f3c] pt-24 text-white">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e2bd6d]">Rolling Mills Mabati Factory</p>
+            <h1 className="mt-3 text-4xl font-black sm:text-6xl">Contact our team</h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">Ask about products, current pricing, sheet lengths, or delivery and collection arrangements for your location.</p>
           </div>
-          <h1 className="text-5xl md:text-6xl font-black text-white leading-tight mb-4">
-            Get In Touch
-          </h1>
-          <p className="text-xl text-[#b8c1d9] max-w-2xl leading-relaxed">
-            Have a question about our products? Need a quote for your roofing project? We're here to help. Contact us via phone, WhatsApp or the form below.
-          </p>
-        </div>
-      </section>
+          <div className="h-2 bg-[#d4a441]" />
+        </section>
 
-      {/* Contact Methods */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactMethods.map((method) => (
-              <a
-                key={method.title}
-                href={method.href}
-                target={method.href.startsWith("http") ? "_blank" : undefined}
-                rel={method.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group p-6 rounded-2xl border border-[#dde3f0] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 bg-white"
-              >
-                <div className={`w-14 h-14 rounded-2xl ${method.bg} flex items-center justify-center ${method.text} mb-5 group-hover:scale-110 transition-transform`}>
-                  {method.icon}
-                </div>
-                <div className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-1">{method.title}</div>
-                <div className="font-bold text-[#0a1628] text-base mb-1">{method.value}</div>
-                <div className="text-xs text-[#6b7a9e]">{method.sub}</div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WhatsApp Feature Banner */}
-      <section className="py-8 bg-[#f8fafc] border-y border-[#dde3f0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-[#25D366]/10 rounded-2xl border border-[#25D366]/30">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#25D366] flex items-center justify-center text-white">
-                <MessageCircle size={28} />
-              </div>
-              <div>
-                <h3 className="text-xl font-black text-[#0a1628] mb-1">WhatsApp Ordering — Our Easiest Way to Order</h3>
-                <p className="text-[#3d4663] text-sm">
-                  View a product → Click WhatsApp → Send your enquiry directly. Get instant quotes and order confirmation.
-                </p>
-              </div>
-            </div>
-            <a
-              href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your roofing products.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-8 py-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-colors whitespace-nowrap text-base shadow-lg shadow-[#25D366]/30"
-            >
-              <MessageCircle size={20} />
-              Start WhatsApp Chat
+        <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <a href="tel:+254788873611" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <Phone className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Call</p><p className="mt-1 font-bold">+254 788 873611</p>
+            </a>
+            <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <MessageCircle className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">WhatsApp</p><p className="mt-1 font-bold">+254 788 873611</p>
+            </a>
+            <a href={`mailto:${EMAIL}`} className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <Mail className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Email</p><p className="mt-1 break-all text-sm font-bold">{EMAIL}</p>
+            </a>
+            <a href="https://maps.google.com/?q=Eastern+Bypass%2C+Mombasa+Road%2C+Kenya" target="_blank" rel="noreferrer" className="rounded-lg border border-stone-200 bg-white p-5 transition hover:border-[#176b68]/50 hover:shadow-sm">
+              <MapPin className="text-[#176b68]" size={21} /><p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500">Location</p><p className="mt-1 text-sm font-bold">{ADDRESS}</p>
             </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Contact Form + Info */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Form */}
-            <div className="lg:col-span-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2952a3]/10 text-[#2952a3] text-xs font-bold uppercase tracking-widest mb-6">
-                Send a Message
+        <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="rounded-xl border border-stone-200 bg-white p-6 sm:p-9">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#176b68]">Product & order enquiry</p>
+            <h2 className="mt-2 text-2xl font-black">Request a quotation</h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-600">Share the product, measurements and delivery location you have in mind. This form opens a WhatsApp message so you can review and send it there.</p>
+
+            {prepared && <div className="mt-6 flex gap-3 rounded-md border border-[#176b68]/20 bg-[#176b68]/5 p-4 text-sm text-[#174f4d]" role="status"><CheckCircle size={18} className="mt-0.5 shrink-0" /><p>Your enquiry is ready in WhatsApp. Please send the message there to complete your request.</p></div>}
+
+            <form onSubmit={handleWhatsApp} className="mt-7 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="text-sm font-semibold text-stone-700">Your name *<input className={`${inputClass} mt-2`} type="text" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Name" /></label>
+                <label className="text-sm font-semibold text-stone-700">Phone number *<input className={`${inputClass} mt-2`} type="tel" required value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="07xx xxx xxx" /></label>
               </div>
-              <h2 className="text-3xl font-black text-[#0a1628] mb-2">Request a Quote</h2>
-              <p className="text-[#6b7a9e] mb-8">Fill in the form below and we'll send your enquiry directly to our WhatsApp for the fastest response.</p>
-
-              {submitted ? (
-                <div className="p-10 bg-[#f0fdf4] rounded-3xl border border-[#25D366]/30 text-center">
-                  <div className="w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle size={28} className="text-white" />
-                  </div>
-                  <h3 className="text-2xl font-black text-[#0a1628] mb-2">Message Sent!</h3>
-                  <p className="text-[#3d4663] mb-6">Your enquiry has been sent to our WhatsApp. We'll respond as soon as possible.</p>
-                  <button
-                    onClick={() => { setSubmitted(false); setForm({ name: "", phone: "", email: "", subject: "", message: "" }); }}
-                    className="px-6 py-3 bg-[#2952a3] text-white font-bold rounded-xl hover:bg-[#1e3d7a] transition-colors"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleWhatsApp} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-2 block">Your Name *</label>
-                      <input
-                        type="text"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="e.g. John Kamau"
-                        className="w-full px-4 py-3 rounded-xl border border-[#dde3f0] text-sm focus:outline-none focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3]/20"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-2 block">Phone Number *</label>
-                      <input
-                        type="tel"
-                        required
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="e.g. 0712 345 678"
-                        className="w-full px-4 py-3 rounded-xl border border-[#dde3f0] text-sm focus:outline-none focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3]/20"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-2 block">Email Address</label>
-                      <input
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="your@email.com"
-                        className="w-full px-4 py-3 rounded-xl border border-[#dde3f0] text-sm focus:outline-none focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3]/20"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-2 block">Subject</label>
-                      <select
-                        value={form.subject}
-                        onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#dde3f0] text-sm focus:outline-none focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3]/20 bg-white"
-                      >
-                        <option value="">Select subject</option>
-                        <option value="Product Enquiry">Product Enquiry</option>
-                        <option value="Price Quote">Price Quote</option>
-                        <option value="Bulk Order">Bulk Order</option>
-                        <option value="Delivery Information">Delivery Information</option>
-                        <option value="Technical Advice">Technical Advice</option>
-                        <option value="Other">Other</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-xs font-bold text-[#6b7a9e] uppercase tracking-wider mb-2 block">Message *</label>
-                    <textarea
-                      required
-                      rows={5}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell us about your roofing project — product type, quantity, delivery location, etc."
-                      className="w-full px-4 py-3 rounded-xl border border-[#dde3f0] text-sm focus:outline-none focus:border-[#2952a3] focus:ring-2 focus:ring-[#2952a3]/20 resize-none"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-[#25D366] text-white font-bold rounded-xl hover:bg-[#1ebe5d] transition-all shadow-lg shadow-[#25D366]/30 text-base"
-                  >
-                    <Send size={18} />
-                    Send via WhatsApp
-                  </button>
-                  <p className="text-xs text-[#6b7a9e] text-center">
-                    Your message will be sent directly to our WhatsApp for the fastest response.
-                  </p>
-                </form>
-              )}
-            </div>
-
-            {/* Info panel */}
-            <div className="space-y-6">
-              {/* Working Hours */}
-              <div className="bg-[#f8fafc] rounded-2xl p-6 border border-[#dde3f0]">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-[#2952a3]/10 flex items-center justify-center text-[#2952a3]">
-                    <Clock size={20} />
-                  </div>
-                  <h3 className="font-bold text-[#0a1628]">Working Hours</h3>
-                </div>
-                <div className="space-y-3">
-                  {workingHours.map((wh) => (
-                    <div key={wh.day} className="flex justify-between items-center py-2 border-b border-[#dde3f0] last:border-0">
-                      <span className="text-sm text-[#3d4663] font-medium">{wh.day}</span>
-                      <span className="text-sm font-bold text-[#0a1628]">{wh.hours}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 p-3 bg-[#25D366]/10 rounded-xl border border-[#25D366]/20">
-                  <p className="text-xs text-[#3d4663] font-medium">
-                    <span className="text-[#25D366] font-bold">WhatsApp available 24/7</span> — Send us a message anytime and we'll respond during business hours.
-                  </p>
-                </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="text-sm font-semibold text-stone-700">Email address<input className={`${inputClass} mt-2`} type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@example.com" /></label>
+                <label className="text-sm font-semibold text-stone-700">Enquiry type<select className={`${inputClass} mt-2`} value={form.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })}><option value="">Select an enquiry</option><option>Product enquiry</option><option>Price quotation</option><option>Sheet measurements</option><option>Delivery or collection</option><option>Other</option></select></label>
               </div>
-
-              {/* Quick Contact */}
-              <div className="bg-[#0a1628] rounded-2xl p-6">
-                <h3 className="font-bold text-white mb-4">Quick Contact</h3>
-                <div className="space-y-3">
-                  <a
-                    href={`tel:+254${PHONE.replace(/^0/, "")}`}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
-                  >
-                    <Phone size={16} className="text-[#4d79ff]" />
-                    <span className="text-white text-sm font-medium">{PHONE}</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/${WHATSAPP}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 transition-colors"
-                  >
-                    <MessageCircle size={16} className="text-[#25D366]" />
-                    <span className="text-white text-sm font-medium">WhatsApp Us</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* FAQ */}
-              <div className="bg-white rounded-2xl p-6 border border-[#dde3f0]">
-                <h3 className="font-bold text-[#0a1628] mb-4">Common Questions</h3>
-                <div className="space-y-4">
-                  {[
-                    { q: "Do you offer delivery?", a: "Yes, we deliver to all 47 counties in Kenya." },
-                    { q: "Can I order in bulk?", a: "Yes, we offer bulk discounts for large orders." },
-                    { q: "What gauges are available?", a: "We stock 28G, 30G, 32G and more." },
-                  ].map((faq) => (
-                    <div key={faq.q}>
-                      <div className="text-sm font-bold text-[#0a1628] mb-1">{faq.q}</div>
-                      <div className="text-xs text-[#6b7a9e]">{faq.a}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+              <label className="block text-sm font-semibold text-stone-700">Message *<textarea className={`${inputClass} mt-2 resize-y`} rows={5} required value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder="Product, quantity, sheet length or measurements, and delivery location" /></label>
+              <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#176b68] px-5 py-4 font-bold text-white hover:bg-[#115653] sm:w-auto"><Send size={17} /> Continue in WhatsApp</button>
+            </form>
           </div>
-        </div>
-      </section>
-        </div>
+
+          <aside className="space-y-5">
+            <div className="rounded-xl bg-[#173f3c] p-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#e2bd6d]">Order details</p>
+              <h2 className="mt-2 text-xl font-black">Confirm before ordering</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">Prices are shown in KSh. Confirm current pricing and sheet lengths with our team. Delivery or collection arrangements depend on your location and order.</p>
+            </div>
+            <div className="rounded-xl border border-stone-200 bg-white p-6">
+              <h2 className="font-bold">To help us quote</h2>
+              <ul className="mt-4 space-y-3 text-sm text-stone-600">
+                <li className="flex gap-2"><span className="font-bold text-[#176b68]">1.</span> Tell us which product you are interested in.</li>
+                <li className="flex gap-2"><span className="font-bold text-[#176b68]">2.</span> Include sheet lengths or measurements and quantity.</li>
+                <li className="flex gap-2"><span className="font-bold text-[#176b68]">3.</span> Share your delivery or collection location.</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+      </div>
     </>
   );
 };
+
 export default ContactPage;

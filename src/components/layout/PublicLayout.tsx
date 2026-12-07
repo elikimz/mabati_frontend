@@ -6,26 +6,13 @@ import { Footer } from "./Footer";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
 
-export const PublicLayout: React.FC = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1" role="main" aria-label="Main content">
-        <Outlet />
-      </main>
-      <Footer />
-
-      {/* Floating WhatsApp Button */}
-      <a
-        href={`https://wa.me/${WHATSAPP}?text=Hello Roof Solutions, I would like to enquire about your roofing products.`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="whatsapp-float"
-        title="Chat with us on WhatsApp"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle size={26} className="text-white" />
-      </a>
-    </div>
-  );
-};
+export const PublicLayout: React.FC = () => (
+  <div className="flex min-h-screen flex-col">
+    <Navbar />
+    <main className="flex-1" role="main" aria-label="Main content"><Outlet /></main>
+    <Footer />
+    <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Rolling Mills Mabati Factory, I would like to enquire about your products.")}`} target="_blank" rel="noreferrer" className="whatsapp-float" title="Chat with Rolling Mills on WhatsApp" aria-label="Chat with Rolling Mills on WhatsApp">
+      <MessageCircle size={25} className="text-white" />
+    </a>
+  </div>
+);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">rollingmillsmabatifactory mark</title>
+  <desc id="desc">Teal and gold roof and rolling-mill mark.</desc>
+  <rect width="96" height="96" rx="18" fill="#ffffff"/>
+  <path d="M16 70V30h11v25l10-19 10 19 10-25h11v40H57V51L47 70h-1L36 51v19z" fill="#1f6f78"/>
+  <path d="M71 70V30h9v40z" fill="#d9a441"/>
+  <path d="M13 76h70" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/>
+</svg>
