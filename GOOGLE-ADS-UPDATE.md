@@ -69,4 +69,4 @@ VITE_GOOGLE_ADS_QUOTE_LABEL=QUOTE_CONVERSION_LABEL
 VITE_GOOGLE_ADS_CALL_LABEL=CALL_CONVERSION_LABEL
 ```
 
-The placeholder values are intentionally not conversions. The tag scaffold is in `index.html`; tel clicks are tracked centrally in `src/main.tsx`, and the quote conversion fires on `/thank-you`.
+The site installs Google Tag Manager container `GTM-K2JHRCJM` from `index.html`; do not add a second Google tag snippet. Phone clicks are tracked centrally in `src/main.tsx`, and the quote conversion fires on `/thank-you`. Configure the Google Ads conversion tags in this GTM container and enter the real conversion ID and labels above; the `AW-XXXXXXXXXX` values are placeholders, not active conversions.
