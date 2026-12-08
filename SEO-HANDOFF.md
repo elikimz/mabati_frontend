@@ -3,8 +3,8 @@
 ## Verified in the repository
 
 - Business: Rolling Mills Mabati Factory
-- Phone: 0788 873 611; international tel link: `tel:+254788873611`
-- WhatsApp: the same number, `254788873611`
+- Phone: 0788 800 540; international tel link: `tel:+254788800540`
+- WhatsApp: the same number, `254788800540`
 - Email: sales@rollingmillsmabatifactory.site
 - Address: Eastern Bypass, Mombasa Road, Kenya
 - Canonical site URL: https://www.rollingmill.site (the apex domain redirects to `www`)

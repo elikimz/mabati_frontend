@@ -1,8 +1,8 @@
 export const BUSINESS = {
   name: "Rolling Mills Mabati Factory",
-  phoneLocal: "0788 873 611",
-  phoneInternational: "+254788873611",
-  whatsappNumber: "254788873611",
+  phoneLocal: "0788 800 540",
+  phoneInternational: "+254788800540",
+  whatsappNumber: "254788800540",
   email: "sales@rollingmillsmabatifactory.site",
   address: "Eastern Bypass, Mombasa Road, Kenya",
   siteUrl: "https://www.rollingmill.site",

@@ -34,7 +34,7 @@ const ContactPage: React.FC = () => {
         title="Contact Rolling Mills Mabati Factory | Request a Quotation"
         description="Contact Rolling Mills Mabati Factory in Kenya by phone, WhatsApp or email to ask about products, current prices, sheet lengths and order arrangements."
         canonicalUrl="/contact"
-        jsonLd={{ "@type": "ContactPage", mainEntity: { "@type": "Organization", name: "Rolling Mills Mabati Factory", telephone: "+254788873611", email: EMAIL, address: { "@type": "PostalAddress", streetAddress: ADDRESS, addressCountry: "KE" } } }}
+        jsonLd={{ "@type": "ContactPage", mainEntity: { "@type": "Organization", name: "Rolling Mills Mabati Factory", telephone: "+254788800540", email: EMAIL, address: { "@type": "PostalAddress", streetAddress: ADDRESS, addressCountry: "KE" } } }}
       />
       <div className="min-h-screen bg-[#faf9f6] text-stone-900">
         <section className="bg-[#173f3c] pt-24 text-white">

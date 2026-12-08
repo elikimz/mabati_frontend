@@ -16,7 +16,7 @@ import { cn } from "../lib/utils";
 import { useTheme } from "../contexts/ThemeContext";
 import { BUSINESS, phoneHref } from "../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
+const WHATSAPP = BUSINESS.whatsappNumber;
 
 type ViewMode = "grid" | "list";
 

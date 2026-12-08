@@ -22,8 +22,9 @@ import {
 } from "../lib/api";
 import { useTheme } from "../contexts/ThemeContext";
 import type { Product, ProductVariation } from "../types";
+import { BUSINESS } from "../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
+const WHATSAPP = BUSINESS.whatsappNumber;
 
 const variationPrice = (variation: ProductVariation) =>
   Number(variation.effective_price || variation.discount_price || variation.price);

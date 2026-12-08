@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, MessageCircle, Ruler, Truck } from "lucide-react";
 import SEOHead from "../components/seo/SEOHead";
+import { BUSINESS } from "../config";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || "254788873611";
+const WHATSAPP = BUSINESS.whatsappNumber;
 
 export default function AboutPage() {
   return (

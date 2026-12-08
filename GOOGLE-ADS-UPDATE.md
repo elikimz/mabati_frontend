@@ -57,7 +57,7 @@ Negative keywords to review: `jobs`, `careers`, `vacancy`, `course`, `training`,
 
 ## Call asset
 
-Add a call asset in Google Ads using **Assets → Calls → +**, then enter the business number in local or international format as requested by the Ads interface: **0788 873 611 / +254 788 873 611**. Use the call conversion action only after pasting the real Google Ads conversion ID and call label into the project.
+Add a call asset in Google Ads using **Assets → Calls → +**, then enter the business number in local or international format as requested by the Ads interface: **0788 800 540 / +254 788 800 540**. Use the call conversion action only after pasting the real Google Ads conversion ID and call label into the project.
 
 ## Conversion IDs
 
